@@ -1,0 +1,11 @@
+Create an image (landscape 16:9, 1536x1024). NO text, no letters, no numbers, no watermark anywhere in the image.
+
+YouTube thumbnail background for a Hindi history documentary: "The Curse of the Kohinoor diamond — whoever owned it lost everything".
+Style: hyper-realistic cinematic movie poster, dramatic high contrast, black, gold and blood-red, the diamond is the brightest thing in the image, sharp, eye-catching at small size.
+
+Composition:
+- Centre-right: a giant glowing Kohinoor diamond held up in a hand covered in gold rings and jewels, blinding white light rays, a faint dark red smoky aura around it like a curse.
+- Right: a fierce Persian king (Nadir Shah style, 1739, tall black hat with jewels, beard), close-up face, greedy wide eyes staring at the diamond.
+- Lower-left: a Mughal emperor on a golden peacock throne, defeated, head down, crown slipping, in shadow.
+- Background: burning palace, embers, red-orange fire glow, smoke.
+- Keep the TOP-LEFT area (about 45% width x 40% height) dark and simple with no faces or important details, because big text will be added there later.

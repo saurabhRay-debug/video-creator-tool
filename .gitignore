@@ -1,0 +1,26 @@
+.env
+.DS_Store
+node_modules/
+
+# Har episode ke qa/ (stills, contact sheets) aur out/ (renders), kisi bhi gehrai pe
+**/qa/
+**/out/
+
+# Still frames (still_*.png), kisi bhi folder mein
+still_*.png
+
+# Saari MP4 videos
+*.mp4
+
+# Audio stems (.wav): big, can be rebuilt from the mix sources
+*.wav
+out_toolkit/
+
+# third-party skill library: only the index and manifest go to git;
+# each laptop downloads the repos with `npm run skills` (~11 GB for all)
+skills/*
+!skills/INDEX.md
+!skills/_manifest.json
+
+# Flow runner
+flow_status*.png

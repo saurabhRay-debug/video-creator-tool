@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9333', defaultViewport: null });
+const p = await b.newPage();
+await p.goto('https://docs.google.com/spreadsheets/d/14BnlEbbHqTL7dMgmxuMsfbDJ_x2KsaP4lgZPwUA7yjA/edit#gid=2129301956', { waitUntil: 'domcontentloaded' });
+await new Promise(r => setTimeout(r, 8000));
+await p.screenshot({ path: process.argv[2] });
+console.log(p.url());
+const tabs = await p.evaluate(() => [...document.querySelectorAll('.docs-sheet-tab-name')].map(e => e.innerText));
+console.log(JSON.stringify(tabs));
+b.disconnect();

@@ -1,0 +1,11 @@
+Create an image (landscape 16:9, 1536x1024). NO text, no letters, no numbers, no watermark anywhere in the image.
+
+YouTube thumbnail background for a Hindi history documentary: "The Curse of the Kohinoor diamond".
+Style: hyper-realistic cinematic movie poster, dramatic high contrast, deep black and blood-red tones with a bright white-blue diamond glow, sharp subjects, eye-catching even at very small size on a phone.
+
+Composition:
+- Right-centre: a HUGE glowing Kohinoor diamond (oval brilliant cut), floating, sharp, blinding white-blue light rays bursting out, with thin red cracks of light inside it, like it is cursed.
+- Right side behind the diamond: Queen Victoria (old, stern, wearing a jewelled royal crown), looking at the diamond with a cold, possessive smile, lit by the diamond's glow.
+- Bottom-left foreground: a 10-year-old Indian Sikh prince (Maharaja Duleep Singh, 1849) in a white turban with a jewel and royal clothes, close-up, scared and sad expression, a tear in his eye, looking at the diamond being taken away.
+- Background: dark smoky palace with faint red fire glow and floating embers.
+- Keep the TOP-LEFT area (about 45% width x 40% height) dark and simple with no faces or important details, because big text will be added there later.

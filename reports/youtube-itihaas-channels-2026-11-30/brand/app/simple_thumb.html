@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../../fonts/fonts.css">
+<style>body{margin:0;background:#000}</style></head><body><canvas id="c"></canvas>
+<script>
+// App thumbnail (owner 2026-12-04: "simple, best CTR"): one video frame full bleed + 2 big lines
+// (l1 white, l2 yellow), black outline, dark gradient behind the type. Nothing else.
+// cfg = {bg, w, h, l1, l2, pos:'bottom'|'left', y?(0-1 centre of type, portrait), lang:'en'|'hi'}
+const cfg=JSON.parse(new URLSearchParams(location.search).get('cfg'));
+const c=document.getElementById('c'),g=c.getContext('2d'),W=c.width=cfg.w,H=c.height=cfg.h;
+(async()=>{
+  const fam=cfg.lang==='hi'?'"Noto Sans Devanagari"':'"Baloo 2"';
+  await document.fonts.load(`800 100px ${fam}`);
+  const img=new Image();img.src=cfg.bg;await img.decode();
+  const s=Math.max(W/img.width,H/img.height),iw=img.width*s,ih=img.height*s;
+  g.drawImage(img,(W-iw)/2+(cfg.dx||0)*W,(H-ih)/2,iw,ih);
+  const portrait=H>W;
+  g.textBaseline='alphabetic';g.lineJoin='round';
+  const MAXW=portrait?W-110:W*.56;
+  const fit=(t,sz)=>{g.font=`800 ${sz}px ${fam}`;while(g.measureText(t).width>MAXW&&sz>40){sz-=4;g.font=`800 ${sz}px ${fam}`;}return sz;};
+  let s1=fit(cfg.l1,portrait?130:96), s2=fit(cfg.l2,portrait?170:128);
+  if(portrait){
+    const cy=(cfg.y||.72)*H, top=cy-(s1+s2)*.75;
+    const gr=g.createLinearGradient(0,top-260,0,cy+s2+200);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.4,'rgba(0,0,0,.72)');gr.addColorStop(.85,'rgba(0,0,0,.72)');gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr;g.fillRect(0,top-260,W,s1+s2+560);
+    g.textAlign='center';
+    const y1=cy-s2*.15, y2=y1+s2*1.08;
+    line(cfg.l1,s1,W/2,y1,'#fff');line(cfg.l2,s2,W/2,y2,'#ffd400');
+  } else {
+    const gr=g.createLinearGradient(0,0,W*.68,0);gr.addColorStop(0,'rgba(0,0,0,.82)');gr.addColorStop(.75,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr;g.fillRect(0,0,W*.68,H);
+    g.textAlign='left';const X=48, y1=H*(cfg.y||.5)-s2*.18, y2=y1+s2*1.1;
+    line(cfg.l1,s1,X,y1,'#fff');line(cfg.l2,s2,X,y2,'#ffd400');
+  }
+  function line(t,sz,x,y,fill){g.font=`800 ${sz}px ${fam}`;g.lineWidth=sz*.14;g.strokeStyle='#000';g.strokeText(t,x,y);g.fillStyle=fill;g.fillText(t,x,y);}
+  window.DONE=true;
+})();
+</script></body></html>

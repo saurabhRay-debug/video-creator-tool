@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../../fonts/fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Noto+Serif+Devanagari:wght@900&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1440"></canvas>
+<script>
+// App short thumbnail 3:4 (owner reference 2026-12-04, "Gingee: Swarajya 900 km from Maharashtra"):
+// bright painted scene on top, torn parchment banner on the bottom ~35 %:
+// line 1 = huge dark-red serif word, line 2 = black serif, line 3 = yellow on a red brush stroke.
+// cfg = {bg, l1, l2, l3, lang:'en'|'hi', sy (0-1 vertical crop shift)}
+const cfg=JSON.parse(new URLSearchParams(location.search).get('cfg'));
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1080,H=1440;
+const rnd=(s=>()=>((s=Math.sin(s)*10000)-Math.floor(s)))(7.3);
+(async()=>{
+  const hi=cfg.lang==='hi', F=hi?'"Noto Serif Devanagari"':'"Playfair Display"';
+  await document.fonts.load(`900 100px ${F}`); await document.fonts.ready;
+  const img=new Image();img.src=cfg.bg;await img.decode();
+  const s=Math.max(W/img.width,H/img.height),iw=img.width*s,ih=img.height*s;
+  g.drawImage(img,(W-iw)*(cfg.ax??.5),(H-ih)*(cfg.sy??0),iw,ih);
+  // optional real-photo cut-outs (figs: [{n, x, y, f}] = face centre x,y and face size f)
+  if(cfg.figs){const FJ=await (await fetch('figs/figs.json')).json();
+    for(const f of cfg.figs){const im=new Image();im.src='figs/'+f.n+'.png';await im.decode();const b=FJ[f.n].face;const k=f.f/b[2];
+      const dx=f.x-(b[0]+b[2]/2)*k, dy=f.y-(b[1]+b[3]/2)*k;
+      g.save();g.shadowColor='rgba(255,255,255,.95)';g.shadowBlur=18;g.drawImage(im,dx,dy,im.width*k,im.height*k);g.restore();
+      g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30;g.shadowOffsetY=10;g.drawImage(im,dx,dy,im.width*k,im.height*k);g.restore();}}
+  // optional arrow between two figures: arrow {x1,x2,y}, chips [{x,y,t}]
+  if(cfg.arrow){const a=cfg.arrow;g.save();g.lineCap='round';g.lineJoin='round';
+    const path=()=>{g.beginPath();g.moveTo(a.x1,a.y);g.lineTo(a.x2-30,a.y);g.moveTo(a.x2-70,a.y-45);g.lineTo(a.x2,a.y);g.lineTo(a.x2-70,a.y+45);};
+    path();g.lineWidth=44;g.strokeStyle='#1a0a00';g.stroke();path();g.lineWidth=26;g.strokeStyle='#ffe600';g.stroke();g.restore();}
+  for(const c0 of cfg.chips||[]){const ch={...c0,t:typeof c0.t==='string'?c0.t:c0.t[cfg.lang]};g.save();g.font=`900 64px ${/[\u0900-\u097F]/.test(ch.t)?'"Noto Serif Devanagari"':'"Playfair Display"'}`;const w=g.measureText(ch.t).width+44;
+    g.fillStyle='#b3121b';g.strokeStyle='#1a0a00';g.lineWidth=6;g.beginPath();g.roundRect(ch.x-w/2,ch.y-58,w,80,14);g.fill();g.stroke();
+    g.fillStyle='#ffe600';g.textAlign='center';g.fillText(ch.t,ch.x,ch.y);g.restore();}
+  // banner
+  const TOP=cfg.top||930;
+  const edge=[];for(let x=-10,yy=0;x<=W+10;x+=6+rnd()*16){yy=yy*.55+(rnd()-.5)*30;edge.push([x,TOP+yy]);}
+  g.save();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=26;g.shadowOffsetY=-6;
+  g.beginPath();g.moveTo(-10,H+10);edge.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(W+10,H+10);g.closePath();
+  const pg=g.createLinearGradient(0,TOP,0,H);pg.addColorStop(0,'#f3dfb0');pg.addColorStop(.5,'#ecd29c');pg.addColorStop(1,'#dcb878');g.fillStyle=pg;g.fill();g.restore();
+  g.save();g.beginPath();g.moveTo(-10,H+10);edge.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(W+10,H+10);g.closePath();g.clip();
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(120,80,30,${rnd()*.07})`;g.beginPath();g.arc(rnd()*W,TOP+rnd()*(H-TOP),rnd()*26,0,7);g.fill();}
+  const vg=g.createRadialGradient(W/2,TOP+260,200,W/2,TOP+260,760);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(90,50,10,.35)');g.fillStyle=vg;g.fillRect(0,TOP-20,W,H);
+  g.strokeStyle='rgba(255,250,230,.8)';g.lineWidth=5;g.beginPath();edge.forEach((p,i)=>i?g.lineTo(p[0],p[1]+3):g.moveTo(p[0],p[1]+3));g.stroke();
+  g.restore();
+  g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';
+  const fit=(t,sz,max)=>{g.font=`900 ${sz}px ${F}`;while(g.measureText(t).width>max&&sz>30){sz-=3;g.font=`900 ${sz}px ${F}`;}return sz;};
+  // line 1: dark red with texture-ish gradient + dark outline
+  let s1=fit(cfg.l1,hi?165:175,W-80); let y1=TOP+(cfg.l2?(hi?175:180):(hi?200:205));
+  const rg=g.createLinearGradient(0,y1-s1,0,y1);rg.addColorStop(0,'#a3121a');rg.addColorStop(.6,'#7d0a10');rg.addColorStop(1,'#5a060b');
+  g.lineWidth=s1*.05;g.strokeStyle='#3a0306';g.strokeText(cfg.l1,W/2,y1);g.fillStyle=rg;g.fillText(cfg.l1,W/2,y1);
+  // line 2: black serif
+  let s2=0,y2=y1+30;
+  if(cfg.l2){s2=fit(cfg.l2,hi?98:92,W-110); y2=y1+s2*1.3; g.fillStyle='#1a1208';g.fillText(cfg.l2,W/2,y2);}
+  // line 3: yellow on a red brush stroke
+  let s3=fit(cfg.l3,cfg.l2?(hi?92:104):(hi?130:135),W-170); let y3=y2+s3*(cfg.l2?(hi?1.3:1.18):1.12);
+  const w3=g.measureText(cfg.l3).width;
+  g.save();g.fillStyle='#b3121b';g.beginPath();const bx=W/2-w3/2-70,bw=w3+140,by=y3-s3*.82,bh=s3*1.08;
+  g.moveTo(bx,by+bh*.25);for(let x=bx;x<=bx+bw;x+=10)g.lineTo(x,by+(rnd()-.5)*14);
+  g.lineTo(bx+bw+40,by+bh*.45);for(let x=bx+bw;x>=bx;x-=10)g.lineTo(x,by+bh+(rnd()-.5)*16);g.lineTo(bx-40,by+bh*.6);g.closePath();g.fill();
+  g.fillStyle='rgba(120,0,8,.6)';g.fillRect(bx-60,by+bh+6,bw+120,5);g.restore();
+  g.lineWidth=s3*.08;g.strokeStyle='#3a0306';g.strokeText(cfg.l3,W/2,y3);g.fillStyle='#ffe600';g.fillText(cfg.l3,W/2,y3);
+  window.DONE=true;
+})();
+</script></body></html>

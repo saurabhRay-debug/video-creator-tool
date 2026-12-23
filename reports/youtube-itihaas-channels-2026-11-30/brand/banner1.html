@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Rozha One';src:url('../../../fonts/f07_AlZy_zVFtYP12Zncg2kRc335fh4DolH3.woff2')}
+body{margin:0;background:#000}
+</style>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+</head><body><canvas id="c" width="2560" height="1440"></canvas>
+<script>
+const W=2560,H=1440,c=document.getElementById('c'),g=c.getContext('2d');
+let s=7;const rnd=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};
+async function draw(){
+  await document.fonts.load('200px "Rozha One"');await document.fonts.load('700 60px "Noto Sans Devanagari"');await document.fonts.load('500 40px "Noto Sans Devanagari"');
+  // sky
+  let sk=g.createLinearGradient(0,0,0,H);
+  sk.addColorStop(0,'#070d22');sk.addColorStop(.42,'#1a1838');sk.addColorStop(.62,'#4a2a45');sk.addColorStop(.74,'#b5603a');sk.addColorStop(.80,'#f0a24e');sk.addColorStop(1,'#f6c06a');
+  g.fillStyle=sk;g.fillRect(0,0,W,H);
+  // stars
+  for(let i=0;i<260;i++){const x=rnd()*W,y=rnd()*H*.5,r=rnd()*1.8+.3;g.globalAlpha=.25+rnd()*.6*(1-y/(H*.5));g.fillStyle='#fff6dd';g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+  g.globalAlpha=1;
+  // sun glow at horizon (right of centre)
+  const sx=1720,sy=1105;
+  let sg=g.createRadialGradient(sx,sy,0,sx,sy,900);sg.addColorStop(0,'rgba(255,226,150,.95)');sg.addColorStop(.12,'rgba(255,190,100,.6)');sg.addColorStop(.45,'rgba(240,120,60,.18)');sg.addColorStop(1,'rgba(240,120,60,0)');
+  g.fillStyle=sg;g.fillRect(0,0,W,H);
+  g.fillStyle='#ffe7a8';g.beginPath();g.arc(sx,sy,70,0,7);g.fill();
+  // hills
+  const hill=(base,amp,col,seed)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=20){g.lineTo(x,base-amp*(Math.sin(x/430+seed)*.6+Math.sin(x/170+seed*2)*.25+Math.sin(x/90+seed*3)*.1));}g.lineTo(W,H);g.fill();};
+  hill(1030,60,'rgba(110,55,70,.55)',1);hill(1075,45,'rgba(70,35,50,.75)',4);
+  const sil='#1c1018';
+  // ground
+  g.fillStyle=sil;g.beginPath();g.moveTo(0,H);g.lineTo(0,1150);for(let x=0;x<=W;x+=40)g.lineTo(x,1150+Math.sin(x/300)*12);g.lineTo(W,H);g.fill();
+  // bridge + steam train (left)
+  g.fillStyle=sil;g.fillRect(150,1085,820,14);
+  for(let i=0;i<6;i++){const x=170+i*150;g.beginPath();g.moveTo(x,1099);g.quadraticCurveTo(x+75,1040,x+150,1099);g.lineTo(x+150,1160);g.lineTo(x+140,1160);g.quadraticCurveTo(x+75,1062,x+10,1160);g.lineTo(x,1160);g.fill();}
+  const tx=380; // engine
+  g.fillRect(tx,1035,120,50);g.fillRect(tx+85,1005,40,35);g.fillRect(tx+20,1012,22,25);g.beginPath();g.moveTo(tx,1085);g.lineTo(tx-25,1085);g.lineTo(tx,1060);g.fill();
+  for(let i=0;i<4;i++){g.fillRect(tx+135+i*112,1040,100,45);}
+  for(let i=0;i<13;i++){g.beginPath();g.arc(tx+20+i*44,1088,10,0,7);g.fill();}
+  // steam puffs
+  for(let i=0;i<9;i++){const px=tx+30-i*48,py=995-i*26-Math.sin(i)*10,r=22+i*9;g.fillStyle=`rgba(240,215,190,${.38-i*.035})`;g.beginPath();g.arc(px,py,r,0,7);g.fill();}
+  g.fillStyle=sil;
+  // temple shikhara (right-centre)
+  const tp=(x,b,h,w)=>{g.beginPath();g.moveTo(x-w/2,b);g.bezierCurveTo(x-w/2,b-h*.5,x-w*.18,b-h*.85,x,b-h);g.bezierCurveTo(x+w*.18,b-h*.85,x+w/2,b-h*.5,x+w/2,b);g.fill();g.fillRect(x-3,b-h-40,6,40);g.beginPath();g.moveTo(x+3,b-h-40);g.lineTo(x+40,b-h-30);g.lineTo(x+3,b-h-20);g.fill();g.beginPath();g.arc(x,b-h-4,10,0,7);g.fill();};
+  g.fillRect(2000,1080,260,80);tp(2130,1085,250,150);tp(2030,1095,130,80);tp(2230,1095,130,80);
+  // banyan tree
+  const tree=(x,b,sc)=>{g.fillRect(x-14*sc,b-170*sc,28*sc,170*sc);for(let i=0;i<5;i++){g.fillRect(x-110*sc+i*50*sc,b-150*sc,3*sc,150*sc);}
+    for(let i=0;i<26;i++){const a=rnd()*Math.PI,rr=rnd()*170*sc;g.beginPath();g.arc(x+Math.cos(a)*rr*1.5,b-210*sc-Math.sin(a)*rr*.55,(55+rnd()*45)*sc,0,7);g.fill();}};
+  tree(1180,1165,1.05);tree(2480,1170,.8);
+  // huts
+  const hut=(x,b,w,h)=>{g.fillRect(x,b-h,w,h);g.beginPath();g.moveTo(x-25,b-h+6);g.lineTo(x+w/2,b-h-w*.55);g.lineTo(x+w+25,b-h+6);g.fill();};
+  hut(1380,1160,120,70);hut(1530,1165,90,55);hut(1840,1160,110,65);hut(60,1170,120,70);hut(990,1165,90,55);
+  // warm window light
+  g.fillStyle='rgba(255,180,90,.9)';[[1425,1120],[1873,1123],[100,1130]].forEach(([x,y])=>g.fillRect(x,y,16,20));
+  g.fillStyle=sil;
+  // road + bullock cart
+  g.fillStyle='rgba(120,70,50,.55)';g.beginPath();g.moveTo(1150,H);g.lineTo(1430,1185);g.lineTo(1470,1185);g.lineTo(1850,H);g.fill();
+  g.fillStyle=sil;const bx=1560,by=1290;
+  g.fillRect(bx,by-60,170,40);g.beginPath();g.arc(bx+90,by,55,0,7);g.lineWidth=12;g.strokeStyle=sil;g.stroke();
+  for(let i=0;i<8;i++){g.save();g.translate(bx+90,by);g.rotate(i*Math.PI/4);g.fillRect(-3,0,6,55);g.restore();}
+  g.fillRect(bx+170,by-45,140,8); // yoke pole
+  const ox=(x)=>{g.beginPath();g.ellipse(x,by-50,62,32,0,0,7);g.fill();g.fillRect(x-50,by-30,10,55);g.fillRect(x+40,by-30,10,55);g.beginPath();g.ellipse(x+70,by-62,24,16,.4,0,7);g.fill();g.beginPath();g.moveTo(x+70,by-75);g.lineTo(x+92,by-105);g.lineTo(x+80,by-72);g.fill();g.beginPath();g.moveTo(x-10,by-75);g.lineTo(x+5,by-98);g.lineTo(x+15,by-76);g.fill();};
+  ox(bx+330);
+  // man with turban on cart
+  g.beginPath();g.arc(bx+60,by-112,18,0,7);g.fill();g.fillRect(bx+45,by-95,32,40);g.beginPath();g.ellipse(bx+60,by-128,22,10,0,0,7);g.fill();
+  // dust motes
+  for(let i=0;i<180;i++){const x=rnd()*W,y=850+rnd()*560,r=rnd()*2.6+.4;g.fillStyle=`rgba(255,215,150,${rnd()*.5})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+  // side vignette to navy + top
+  let vl=g.createLinearGradient(0,0,W,0);vl.addColorStop(0,'rgba(6,10,28,.92)');vl.addColorStop(.17,'rgba(6,10,28,.25)');vl.addColorStop(.83,'rgba(6,10,28,.25)');vl.addColorStop(1,'rgba(6,10,28,.92)');g.fillStyle=vl;g.fillRect(0,0,W,H);
+  let rv=g.createRadialGradient(W/2,720,100,W/2,720,1500);rv.addColorStop(0,'rgba(0,0,0,0)');rv.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=rv;g.fillRect(0,0,W,H);
+  // soft dark halo behind text (no panel)
+  let th=g.createRadialGradient(W/2,705,50,W/2,705,820);th.addColorStop(0,'rgba(8,10,30,.55)');th.addColorStop(1,'rgba(8,10,30,0)');g.save();g.scale(1,.42);g.fillStyle=th;g.fillRect(0,0,W,H/.42);g.restore();
+  // ---- TEXT (inside safe area 507..2053 x 508..931)
+  g.textAlign='center';g.textBaseline='alphabetic';
+  // title
+  g.font='190px "Rozha One"';
+  const title='PAST  UNSEEN';
+  g.letterSpacing='14px';
+  let gold=g.createLinearGradient(0,560,0,730);gold.addColorStop(0,'#fff1c4');gold.addColorStop(.45,'#f2c66d');gold.addColorStop(1,'#b8832f');
+  g.shadowColor='rgba(0,0,0,.65)';g.shadowBlur=30;g.shadowOffsetY=6;g.fillStyle=gold;g.fillText(title,W/2,715);
+  g.shadowBlur=0;g.shadowOffsetY=0;g.letterSpacing='0px';
+  // ornament line
+  const tw=Math.min(g.measureText(title).width,1400);
+  const oy=760;g.strokeStyle='rgba(242,198,109,.85)';g.lineWidth=3;
+  g.beginPath();g.moveTo(W/2-tw/2,oy);g.lineTo(W/2-40,oy);g.moveTo(W/2+40,oy);g.lineTo(W/2+tw/2,oy);g.stroke();
+  g.fillStyle='#f2c66d';g.beginPath();g.moveTo(W/2,oy-16);g.lineTo(W/2+16,oy);g.lineTo(W/2,oy+16);g.lineTo(W/2-16,oy);g.fill();
+  // hindi subtitle
+  g.font='700 84px "Noto Sans Devanagari"';g.fillStyle='#fff6e6';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=18;
+  g.fillText('अनदेखा ज़माना',W/2,862);
+  // tagline
+  g.font='500 40px "Noto Sans Devanagari"';g.fillStyle='rgba(255,236,200,.92)';g.letterSpacing='3px';
+  g.fillText('100 साल पहले का भारत   •   रोज़ एक नई कहानी',W/2,925);
+  g.letterSpacing='0px';g.shadowBlur=0;
+  // film grain
+  const id=g.getImageData(0,0,W,H),d=id.data;for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*14;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}g.putImageData(id,0,0);
+  window.DONE=true;
+}
+draw();
+</script></body></html>

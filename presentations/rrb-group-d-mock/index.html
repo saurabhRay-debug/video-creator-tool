@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RRB Group D mock test</title>
+<meta name="claude:search" content="A free 100-question Hindi practice mock test for the railway Level-1 (Group D) exam: reasoning, maths, general science and general knowledge, with a 90-minute timer, negative marking of one third, a question palette with mark-for-review, and a result page with section and topic analysis and explanations. Maroon and yellow exam-hall look, like an online computer-based test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150a0d);--ink:light-dark(#1d1416,#f6eef0);--mut:light-dark(#6a565b,#c4b0b5);--red:#7a1424;--acc:light-dark(#7a1424,#ffd21f);--soft:light-dark(#fbf0f2,#22111a);--yel:#ffd21f;--line:light-dark(#ecdde0,#3a222a);--ok:light-dark(#18823a,#4cc76f);--bad:light-dark(#c0172e,#ff6b7d);--pur:light-dark(#6b3fb5,#a888e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 18px;width:100%}
+h1,h2,h3{line-height:1.12;margin:0 0 12px;font-weight:800}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:21px}
+p{margin:0 0 12px;max-width:64ch}
+.btn{min-height:46px;padding:10px 20px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:800}
+.btn.y{background:var(--yel);border-color:var(--yel);color:#2a0a10}
+.btn.o{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.hide{display:none!important}
+/* start */
+#start{background:var(--red);color:#fff;min-height:100vh;display:flex;align-items:center;padding:40px 0}
+#start .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:820px){#start .g{grid-template-columns:1fr}}
+#start p{color:#f3dfe3;font-size:20px}
+.pill{display:inline-block;background:var(--yel);color:#2a0a10;font-weight:800;padding:4px 14px;border-radius:6px;margin-bottom:16px}
+.rules{background:#00000026;border-radius:14px;padding:24px}
+.rules li{margin:8px 0}
+.secs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.secs div{background:#00000030;border-radius:10px;padding:12px;text-align:center}
+.secs b{display:block;font-size:34px;line-height:1;color:var(--yel)}
+.secs span{font-size:14px}
+@media(max-width:520px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* hero + picker */
+#start{display:block;padding:0;min-height:0;background:none;color:inherit}
+#pick p{color:var(--mut)}
+.hero{padding:44px 0 0;overflow:hidden}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:860px){.hero .g{grid-template-columns:1fr}}
+.scene{width:100%;height:auto;display:block;border-radius:16px 16px 0 0}
+.mv{animation:slide linear infinite}
+.far{animation-duration:40s}.mid{animation-duration:16s}.near{animation-duration:3s}
+@keyframes slide{to{transform:translateX(-600px)}}
+.wh{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.puff{animation:puff 2.4s ease-out infinite;opacity:0}
+.puff.b{animation-delay:.8s}.puff.c{animation-delay:1.6s}
+@keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.85}100%{transform:translate(-120px,-70px) scale(2.2);opacity:0}}
+.bob{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(1.5px)}}
+@media(prefers-reduced-motion:reduce){.mv,.wh,.puff,.bob{animation:none}.puff{opacity:.5}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.stats div{background:#00000030;border-radius:10px;padding:12px;text-align:center}
+.stats b{display:block;font-size:32px;line-height:1;color:var(--yel)}
+.stats span{font-size:14px;color:#f3dfe3}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#pick{padding:44px 0 60px}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px}
+.lv button{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.lv button.on{border-color:var(--red);background:var(--red);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{position:relative;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:18px 18px 16px;min-height:150px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--red)}
+.card .num{font-size:44px;font-weight:800;line-height:1;color:var(--acc)}
+.card .ttl{font-weight:800;font-size:19px}
+.card .fc{color:var(--mut);font-size:15px;line-height:1.35}
+.card .lvl{position:absolute;top:14px;right:14px;font-size:13px;font-weight:800;padding:2px 10px;border-radius:12px}
+.lvl.e{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.lvl.m{background:color-mix(in srgb,var(--yel) 35%,transparent);color:light-dark(#7a5a00,var(--yel))}
+.lvl.h{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.card .st{margin-top:auto;font-weight:800;font-size:15px}
+.st.dn{color:var(--ok)}.st.ip{color:var(--pur)}.st.nw{color:var(--mut)}
+/* exam */
+#top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+#top .w{display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+#top b.t{font-size:18px;margin-right:auto}
+#timer{background:var(--yel);color:#2a0a10;font-weight:800;font-size:22px;padding:4px 14px;border-radius:8px;font-variant-numeric:tabular-nums}
+#timer.low{background:#fff;color:#c0172e}
+#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+#tabs button{flex:none;min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+#tabs button.on{border-color:var(--red);background:var(--red);color:#fff}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;padding-bottom:40px}
+@media(max-width:900px){.ex{grid-template-columns:1fr}}
+.qbox{border:1px solid var(--line);border-radius:14px;padding:22px}
+.qh{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:15px;font-weight:700;margin-bottom:10px;flex-wrap:wrap}
+#qt{font-size:21px;font-weight:700;margin-bottom:18px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:54px;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:19px}
+.opt i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--soft)}
+.opt.sel{border-color:var(--red);background:var(--soft)}
+.opt.sel i{background:var(--red);color:#fff}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.act .btn{flex:1 1 140px}
+.pal{border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start;position:sticky;top:80px}
+@media(max-width:900px){.pal{position:static}}
+.pal h3{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+.grid button{aspect-ratio:1;min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;padding:0}
+.grid button.a{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid button.n{background:var(--bad);border-color:var(--bad);color:#fff}
+.grid button.m{background:var(--pur);border-color:var(--pur);color:#fff}
+.grid button.am{background:var(--pur);border-color:var(--ok);color:#fff;box-shadow:inset 0 0 0 3px var(--ok)}
+.grid button.c{outline:3px solid var(--yel);outline-offset:1px}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:14px;color:var(--mut)}
+.leg span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--c);border:2px solid var(--b,var(--c))}
+.cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0;text-align:center}
+.cnt div{background:var(--soft);border-radius:8px;padding:6px 2px;font-size:13px;color:var(--mut)}
+.cnt b{display:block;font-size:20px;color:var(--ink)}
+/* modal */
+#modal{position:fixed;inset:0;background:#000a;z-index:20;display:grid;place-items:center;padding:18px}
+#modal .box{background:var(--bg);color:var(--ink);border-radius:14px;padding:24px;max-width:460px;width:100%}
+#modal .act{margin-top:18px}
+/* result */
+#res .hero{background:var(--red);color:#fff;padding:44px 0}
+#res .hero p{color:#f3dfe3}
+.score{font-size:clamp(70px,13vw,140px);font-weight:800;line-height:.95;color:var(--yel)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kp div{background:#00000030;border-radius:10px;padding:14px}
+.kp b{display:block;font-size:30px;line-height:1}
+.kp span{font-size:14px;color:#f3dfe3}
+@media(max-width:620px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{padding:40px 0;border-top:1px solid var(--line)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 7em;gap:12px;align-items:center}
+.bar .tr{height:28px;background:var(--soft);border-radius:6px;overflow:hidden;display:flex}
+.bar .tr i{display:block;height:100%}
+.bar em{font-style:normal;font-weight:800;text-align:right}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 5.5em;font-size:15px;gap:8px}}
+.weak{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.weak div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.weak b{display:block}.weak span{color:var(--mut);font-size:15px}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.flt button{min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.flt button.on{border-color:var(--red);background:var(--red);color:#fff}
+.rv{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:12px}
+.rv .qh{margin-bottom:6px}
+.rv .q{font-weight:700;white-space:pre-line;margin-bottom:10px}
+.rv ol{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+.rv li{padding:6px 12px;border-radius:8px;background:var(--soft)}
+.rv li.r{background:color-mix(in srgb,var(--ok) 22%,transparent);font-weight:700}
+.rv li.w{background:color-mix(in srgb,var(--bad) 22%,transparent);text-decoration:line-through}
+.rv .e{margin-top:10px;color:var(--mut);font-size:16px}
+.tag{font-weight:800;border-radius:6px;padding:1px 8px;font-size:14px}
+.tag.r{background:var(--ok);color:#fff}.tag.w{background:var(--bad);color:#fff}.tag.s{background:var(--line);color:var(--ink)}
+.note{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<section id="start">
+<div class="hero" style="background:var(--red);color:#fff"><div class="w"><div class="g">
+<div style="padding-bottom:36px">
+<span class="pill">फ़्री · 100 फ़ुल मॉक टेस्ट · असली पैटर्न</span>
+<h1>RRB Group D मॉक टेस्ट सीरीज़</h1>
+<p style="color:#f3dfe3;font-size:20px">हर टेस्ट में 100 सवाल और 90 मिनट, ठीक परीक्षा जैसा। ग़लत जवाब पर 1/3 कटौती। टेस्ट के बाद स्कोर, विषय की रिपोर्ट, कमज़ोर टॉपिक और हर सवाल का हल।</p>
+<div class="stats"><div><b>30</b><span>रीज़निंग</span></div><div><b>25</b><span>गणित</span></div><div><b>25</b><span>विज्ञान</span></div><div><b>20</b><span>GK</span></div></div>
+<a class="btn y" href="#pick" style="display:inline-block;text-decoration:none">टेस्ट चुनें ↓</a>
+</div>
+<svg class="scene" viewBox="0 0 600 380" role="img" aria-label="पहाड़ों और खेतों के बीच पटरी पर दौड़ती ट्रेन, धुआँ और सिग्नल के साथ">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff7a59"/><stop offset="1" stop-color="#c2384f"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8a3a"/><stop offset="1" stop-color="#2f5e25"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5fb8"/><stop offset="1" stop-color="#1d3f80"/></linearGradient>
+<linearGradient id="en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e03a3a"/><stop offset="1" stop-color="#a51f2b"/></linearGradient>
+</defs>
+<rect width="600" height="380" fill="url(#sk)"/>
+<circle cx="440" cy="120" r="54" fill="#ffe08a"/><circle cx="440" cy="120" r="80" fill="#ffe08a" opacity=".25"/>
+<g fill="#fff" opacity=".8"><ellipse cx="120" cy="70" rx="46" ry="12"/><ellipse cx="150" cy="62" rx="30" ry="12"/><ellipse cx="330" cy="50" rx="38" ry="10"/></g>
+<g class="mv far"><path id="m1" d="M0 230 L60 170 L110 205 L170 140 L240 210 L300 165 L360 215 L420 150 L490 205 L550 175 L600 230 L660 170 L710 205 L770 140 L840 210 L900 165 L960 215 L1020 150 L1090 205 L1150 175 L1200 230 V260 H0Z" fill="#8e3b5a" opacity=".75"/></g>
+<g class="mv mid"><path d="M0 250 Q75 215 150 245 T300 245 T450 240 T600 250 T750 245 T900 245 T1050 240 T1200 250 V290 H0Z" fill="#5b7f3a"/>
+<g fill="#2f5e25"><circle cx="60" cy="238" r="12"/><circle cx="74" cy="242" r="9"/><circle cx="230" cy="240" r="11"/><circle cx="390" cy="236" r="13"/><circle cx="520" cy="241" r="10"/><circle cx="660" cy="238" r="12"/><circle cx="674" cy="242" r="9"/><circle cx="830" cy="240" r="11"/><circle cx="990" cy="236" r="13"/><circle cx="1120" cy="241" r="10"/></g>
+<g><rect x="300" y="208" width="6" height="40" fill="#333"/><rect x="292" y="196" width="22" height="18" rx="4" fill="#222"/><circle cx="303" cy="205" r="5" fill="#3cff7a"/><rect x="900" y="208" width="6" height="40" fill="#333"/><rect x="892" y="196" width="22" height="18" rx="4" fill="#222"/><circle cx="903" cy="205" r="5" fill="#3cff7a"/></g></g>
+<rect y="285" width="600" height="95" fill="url(#gr)"/>
+<rect y="318" width="600" height="20" fill="#6b5a4a"/>
+<g class="mv near"><g fill="#4a3a2c"><rect x="0" y="320" width="10" height="18"/><rect x="30" y="320" width="10" height="18"/><rect x="60" y="320" width="10" height="18"/><rect x="90" y="320" width="10" height="18"/><rect x="120" y="320" width="10" height="18"/><rect x="150" y="320" width="10" height="18"/><rect x="180" y="320" width="10" height="18"/><rect x="210" y="320" width="10" height="18"/><rect x="240" y="320" width="10" height="18"/><rect x="270" y="320" width="10" height="18"/><rect x="300" y="320" width="10" height="18"/><rect x="330" y="320" width="10" height="18"/><rect x="360" y="320" width="10" height="18"/><rect x="390" y="320" width="10" height="18"/><rect x="420" y="320" width="10" height="18"/><rect x="450" y="320" width="10" height="18"/><rect x="480" y="320" width="10" height="18"/><rect x="510" y="320" width="10" height="18"/><rect x="540" y="320" width="10" height="18"/><rect x="570" y="320" width="10" height="18"/><rect x="600" y="320" width="10" height="18"/><rect x="630" y="320" width="10" height="18"/><rect x="660" y="320" width="10" height="18"/><rect x="690" y="320" width="10" height="18"/><rect x="720" y="320" width="10" height="18"/><rect x="750" y="320" width="10" height="18"/><rect x="780" y="320" width="10" height="18"/><rect x="810" y="320" width="10" height="18"/><rect x="840" y="320" width="10" height="18"/><rect x="870" y="320" width="10" height="18"/><rect x="900" y="320" width="10" height="18"/><rect x="930" y="320" width="10" height="18"/><rect x="960" y="320" width="10" height="18"/><rect x="990" y="320" width="10" height="18"/><rect x="1020" y="320" width="10" height="18"/><rect x="1050" y="320" width="10" height="18"/><rect x="1080" y="320" width="10" height="18"/><rect x="1110" y="320" width="10" height="18"/><rect x="1140" y="320" width="10" height="18"/><rect x="1170" y="320" width="10" height="18"/></g></g>
+<rect y="321" width="600" height="4" fill="#c9ccd1"/><rect y="333" width="600" height="4" fill="#c9ccd1"/>
+<g class="bob">
+<g class="puff"><circle cx="530" cy="200" r="12" fill="#eee"/></g><g class="puff b"><circle cx="530" cy="200" r="12" fill="#eee"/></g><g class="puff c"><circle cx="530" cy="200" r="12" fill="#eee"/></g>
+<g><rect x="30" y="250" width="150" height="62" rx="8" fill="url(#bd)"/><rect x="30" y="250" width="150" height="10" rx="5" fill="#ffd21f"/>
+<g fill="#cfe6ff"><rect x="44" y="268" width="24" height="20" rx="3"/><rect x="78" y="268" width="24" height="20" rx="3"/><rect x="112" y="268" width="24" height="20" rx="3"/><rect x="146" y="268" width="24" height="20" rx="3"/></g>
+<rect x="30" y="296" width="150" height="5" fill="#ffd21f"/></g>
+<rect x="180" y="290" width="12" height="6" fill="#333"/>
+<g><rect x="192" y="250" width="150" height="62" rx="8" fill="url(#bd)"/><rect x="192" y="250" width="150" height="10" rx="5" fill="#ffd21f"/>
+<g fill="#cfe6ff"><rect x="206" y="268" width="24" height="20" rx="3"/><rect x="240" y="268" width="24" height="20" rx="3"/><rect x="274" y="268" width="24" height="20" rx="3"/><rect x="308" y="268" width="24" height="20" rx="3"/></g>
+<rect x="192" y="296" width="150" height="5" fill="#ffd21f"/>
+<text x="267" y="309" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="9" fill="#1d3f80">GROUP D</text></g>
+<rect x="342" y="290" width="12" height="6" fill="#333"/>
+<g><path d="M354 312 V246 Q354 232 368 232 H520 Q556 232 572 268 L580 312Z" fill="url(#en)"/>
+<path d="M500 240 H520 Q548 240 562 268 H500Z" fill="#cfe6ff"/>
+<rect x="370" y="248" width="36" height="26" rx="4" fill="#cfe6ff"/><rect x="416" y="248" width="36" height="26" rx="4" fill="#cfe6ff"/>
+<rect x="354" y="284" width="226" height="8" fill="#ffd21f"/>
+<rect x="520" y="218" width="18" height="16" rx="2" fill="#333"/>
+<circle cx="578" cy="298" r="6" fill="#fff6b0"/><path d="M584 292 L640 280 L640 318 L584 304Z" fill="#fff6b0" opacity=".35"/>
+<text x="440" y="306" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="10" fill="#fff">MOCK EXPRESS</text></g>
+<g fill="#1d1416"><g class="wh"><circle cx="56" cy="314" r="11"/><rect x="55" y="304" width="2" height="20" fill="#888"/><rect x="46" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="90" cy="314" r="11"/><rect x="89" y="304" width="2" height="20" fill="#888"/><rect x="80" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="120" cy="314" r="11"/><rect x="119" y="304" width="2" height="20" fill="#888"/><rect x="110" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="154" cy="314" r="11"/><rect x="153" y="304" width="2" height="20" fill="#888"/><rect x="144" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="218" cy="314" r="11"/><rect x="217" y="304" width="2" height="20" fill="#888"/><rect x="208" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="252" cy="314" r="11"/><rect x="251" y="304" width="2" height="20" fill="#888"/><rect x="242" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="282" cy="314" r="11"/><rect x="281" y="304" width="2" height="20" fill="#888"/><rect x="272" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="316" cy="314" r="11"/><rect x="315" y="304" width="2" height="20" fill="#888"/><rect x="306" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="384" cy="314" r="11"/><rect x="383" y="304" width="2" height="20" fill="#888"/><rect x="374" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="420" cy="314" r="11"/><rect x="419" y="304" width="2" height="20" fill="#888"/><rect x="410" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="500" cy="314" r="11"/><rect x="499" y="304" width="2" height="20" fill="#888"/><rect x="490" y="313" width="20" height="2" fill="#888"/></g><g class="wh"><circle cx="546" cy="314" r="11"/><rect x="545" y="304" width="2" height="20" fill="#888"/><rect x="536" y="313" width="20" height="2" fill="#888"/></g></g>
+</g>
+</svg>
+</div></div></div>
+<div id="pick"><div class="w">
+<h2>अपना टेस्ट चुनें</h2>
+<p style="color:var(--mut)">आसान से शुरू करें, फिर मध्यम और कठिन। हर कार्ड पर आपका स्कोर दिखेगा।</p>
+<div class="lv" id="lv"></div>
+<div class="cards" id="cards"></div>
+<p class="note" style="margin-top:22px">नियम: सही +1, ग़लत −1/3, छोड़ा 0। समय ख़त्म होते ही टेस्ट अपने-आप जमा। पास होने के लिए: सामान्य 40%, OBC/SC 30%, ST 25%। यह अभ्यास टेस्ट है, रेलवे या RRB का आधिकारिक टेस्ट नहीं; सवाल परीक्षा के पैटर्न पर नए बनाए गए हैं।</p>
+</div></div>
+</section>
+
+<section id="exam" class="hide">
+<div id="top"><div class="w"><b class="t" id="ttl">RRB Group D मॉक टेस्ट</b><span id="timer">90:00</span><button class="btn y" id="sub">टेस्ट जमा करें</button></div></div>
+<div class="w">
+<div id="tabs"></div>
+<div class="ex">
+<div class="qbox">
+<div class="qh"><span id="qn"></span><span id="qtp"></span></div>
+<div id="qt"></div>
+<div class="opts" id="opts"></div>
+<div class="act">
+<button class="btn o" id="prev">← पिछला</button>
+<button class="btn o" id="clr">जवाब हटाएँ</button>
+<button class="btn" id="mark" style="background:var(--pur);border-color:var(--pur)">रिव्यू के लिए मार्क</button>
+<button class="btn" id="next">सेव करें और आगे →</button>
+</div>
+</div>
+<aside class="pal">
+<h3 id="palh"></h3>
+<div class="cnt" id="cnt"></div>
+<div class="grid" id="grid"></div>
+<div class="leg">
+<span style="--c:var(--ok)">जवाब दिया</span>
+<span style="--c:var(--bad)">नहीं दिया</span>
+<span style="--c:var(--pur)">रिव्यू में</span>
+<span style="--c:var(--bg);--b:var(--line)">नहीं देखा</span>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+<section id="res" class="hide">
+<div class="hero"><div class="w">
+<p id="rmsg" style="font-weight:800;color:var(--yel);font-size:20px"></p>
+<div class="score" id="rsc"></div>
+<p style="font-size:20px">100 में से (ग़लत जवाब पर 1/3 कटौती के बाद)</p>
+<div class="kp" id="rkp"></div>
+</div></div>
+<div class="w">
+<div class="sec"><h2>विषय के हिसाब से</h2><p class="note">हरा = सही, लाल = ग़लत, ख़ाली = छोड़े गए। दाईं ओर = उस विषय के नंबर।</p><div class="bars" id="rsec"></div></div>
+<div class="sec"><h2>इन टॉपिक पर मेहनत करें</h2><div class="weak" id="rweak"></div></div>
+<div class="sec"><h2>सवाल और हल</h2>
+<div class="flt" id="flt"></div>
+<div id="rlist"></div>
+<div class="act" style="margin-top:24px"><button class="btn" id="again">दोबारा टेस्ट दें</button><button class="btn o" id="home">सभी टेस्ट</button></div>
+</div>
+</div>
+</section>
+
+<div id="modal" class="hide"><div class="box"><h3 id="mh"></h3><p id="mp"></p><div class="act"><button class="btn o" id="mno">वापस जाएँ</button><button class="btn" id="myes"></button></div></div></div>
+
+<script>
+{
+const SEC={R:'रीज़निंग',M:'गणित',S:'विज्ञान',G:'GK'};
+// [section, topic, question, options, answer index, explanation]
+const BUILTIN=[
+['R','सीरीज़','अगली संख्या क्या होगी?\n2, 6, 12, 20, 30, ?',['40','42','44','48'],1,'हर पद n×(n+1) है: 1×2, 2×3, 3×4, 4×5, 5×6, तो अगला 6×7 = 42।'],
+['R','सीरीज़','अगली संख्या क्या होगी?\n3, 9, 27, 81, ?',['162','216','243','324'],2,'हर बार 3 से गुणा: 81 × 3 = 243।'],
+['R','सीरीज़','अगला अक्षर क्या होगा?\nA, C, F, J, ?',['N','O','P','M'],1,'अंतर +2, +3, +4, +5: J (10) + 5 = O (15)।'],
+['R','सीरीज़','अगली संख्या क्या होगी?\n1, 4, 9, 16, 25, ?',['30','34','36','49'],2,'ये 1² से 5² तक के वर्ग हैं, अगला 6² = 36।'],
+['R','कोडिंग-डिकोडिंग','अगर CAT को DBU लिखा जाता है, तो DOG को कैसे लिखेंगे?',['EPH','EOH','FPI','DPH'],0,'हर अक्षर एक आगे: D→E, O→P, G→H, तो EPH।'],
+['R','कोडिंग-डिकोडिंग','अगर ROSE को 6821 और CHAIR को 73456 लिखा जाता है, तो SEARCH को कैसे लिखेंगे?',['214673','214763','216473','241673'],0,'S=2, E=1, A=4, R=6, C=7, H=3, तो SEARCH = 214673।'],
+['R','कोडिंग-डिकोडिंग','अगर हर अक्षर को उसके वर्णमाला क्रम से लिखें और BAD = 214, तो CAB = ?',['321','312','213','231'],1,'C=3, A=1, B=2, तो CAB = 312।'],
+['R','सादृश्यता','पेन : लिखना :: चाकू : ?',['धार','काटना','लोहा','रसोई'],1,'पेन से लिखते हैं, वैसे ही चाकू से काटते हैं।'],
+['R','सादृश्यता','3 : 27 :: 4 : ?',['16','48','64','81'],2,'3 का घन 27 है, वैसे ही 4 का घन 64।'],
+['R','विषम चुनें','विषम संख्या चुनें: 2, 3, 5, 9, 11',['2','5','9','11'],2,'बाक़ी सब अभाज्य (prime) हैं, 9 = 3 × 3 अभाज्य नहीं है।'],
+['R','विषम चुनें','विषम शब्द चुनें',['गुलाब','कमल','गेंदा','आम'],3,'गुलाब, कमल, गेंदा फूल हैं, आम फल है।'],
+['R','विषम चुनें','विषम संख्या चुनें',['121','144','169','190'],3,'121, 144, 169 पूर्ण वर्ग हैं (11², 12², 13²), 190 नहीं।'],
+['R','रक्त संबंध','A, B का भाई है। B, C की माँ है। A, C का क्या लगता है?',['चाचा','मामा','पिता','भाई'],1,'B, C की माँ है और A उसका भाई, यानी माँ का भाई = मामा।'],
+['R','रक्त संबंध','एक लड़के की ओर इशारा करते हुए रीना ने कहा, "यह मेरी माँ के इकलौते बेटे का बेटा है।" लड़का रीना का क्या लगता है?',['भाई','बेटा','भतीजा','भांजा'],2,'माँ का इकलौता बेटा = रीना का भाई। भाई का बेटा = भतीजा।'],
+['R','दिशा','राम उत्तर की ओर 5 km चला, फिर दाएँ मुड़कर 3 km, फिर दाएँ मुड़कर 5 km चला। वह शुरुआत की जगह से कितनी दूर है?',['3 km','5 km','8 km','13 km'],0,'उत्तर 5 और दक्षिण 5 कट गए, बचा पूर्व की ओर 3 km।'],
+['R','दिशा','सुबह सूरज की ओर मुँह करके खड़े व्यक्ति की पीठ किस दिशा में होगी?',['पूर्व','उत्तर','पश्चिम','दक्षिण'],2,'सुबह सूरज पूर्व में होता है, इसलिए पीठ पश्चिम की ओर।'],
+['R','दिशा','एक व्यक्ति 6 km पूर्व और फिर 8 km उत्तर चला। वह शुरुआत से कितनी दूर है?',['10 km','12 km','14 km','7 km'],0,'पाइथागोरस: √(6² + 8²) = √100 = 10 km।'],
+['R','न्याय-निगमन','कथन: सभी पेन किताब हैं। सभी किताब मेज़ हैं।\nनिष्कर्ष I: सभी पेन मेज़ हैं।\nनिष्कर्ष II: कुछ मेज़ पेन हैं।',['केवल I','केवल II','दोनों','कोई नहीं'],2,'पेन ⊂ किताब ⊂ मेज़, तो सभी पेन मेज़ हैं, और इसलिए कुछ मेज़ पेन भी हैं।'],
+['R','न्याय-निगमन','कथन: कुछ बिल्लियाँ कुत्ते हैं। कोई कुत्ता चूहा नहीं है।\nनिष्कर्ष I: कुछ बिल्लियाँ चूहे नहीं हैं।\nनिष्कर्ष II: कोई बिल्ली चूहा नहीं है।',['केवल I','केवल II','दोनों','कोई नहीं'],0,'जो बिल्लियाँ कुत्ते हैं वे चूहे नहीं हैं, इसलिए I सही। बाक़ी बिल्लियों के बारे में कुछ पता नहीं, इसलिए II ग़लत।'],
+['R','गणितीय संक्रियाएँ','अगर + का अर्थ ×, − का अर्थ +, × का अर्थ ÷ और ÷ का अर्थ − हो, तो\n8 + 2 − 6 × 3 ÷ 4 = ?',['10','12','14','16'],2,'बदलने पर: 8 × 2 + 6 ÷ 3 − 4 = 16 + 2 − 4 = 14।'],
+['R','गणितीय संक्रियाएँ','अगर 2 # 3 = 13 और 3 # 4 = 25, तो 4 # 1 = ?',['15','16','17','20'],2,'नियम a² + b²: 4² + 1² = 17।'],
+['R','वेन आरेख','एक कक्षा में 40 छात्र हैं। 25 को हिंदी और 20 को अंग्रेज़ी पसंद है। हर छात्र को कम से कम एक पसंद है। दोनों कितनों को पसंद है?',['5','10','15','20'],0,'25 + 20 − 40 = 5।'],
+['R','कैलेंडर','किसी साधारण (लीप नहीं) साल में 1 जनवरी सोमवार है। उसी साल 1 फ़रवरी को कौन-सा दिन होगा?',['बुधवार','गुरुवार','शुक्रवार','मंगलवार'],1,'जनवरी में 31 दिन = 4 हफ़्ते + 3 दिन। सोमवार + 3 = गुरुवार।'],
+['R','घड़ी','ठीक 3 बजे घंटे और मिनट की सुई के बीच कितना कोण होता है?',['60°','75°','90°','120°'],2,'हर घंटे का निशान 30° पर है, 3 × 30° = 90°।'],
+['R','कथन-निष्कर्ष','कथन: "रोज़ व्यायाम करने वाले लोग स्वस्थ रहते हैं।"\nनिष्कर्ष I: व्यायाम स्वास्थ्य के लिए अच्छा है।\nनिष्कर्ष II: जो व्यायाम नहीं करते, वे सब बीमार हैं।',['केवल I','केवल II','दोनों','कोई नहीं'],0,'I सीधा कथन से निकलता है। II में "सब बीमार" कथन में कहीं नहीं है।'],
+['R','क्रम-रैंकिंग','एक कतार में रवि आगे से 7वें और पीछे से 12वें स्थान पर है। कतार में कुल कितने लोग हैं?',['17','18','19','20'],1,'कुल = 7 + 12 − 1 = 18।'],
+['R','पज़ल','A, B से लंबा है। C, A से लंबा है। D, C से छोटा पर A से लंबा है। E सबसे छोटा है। सबसे लंबा कौन है?',['A','C','D','B'],1,'क्रम: C > D > A > B > E, तो सबसे लंबा C।'],
+['R','बैठक व्यवस्था','A, B, C, D, E एक लाइन में उत्तर की ओर मुँह करके बैठे हैं। C बीच में है। A, C के ठीक बाएँ है। B, A के ठीक बाएँ है। E दाएँ छोर पर है। D किसके ठीक बाएँ है?',['C','A','E','B'],2,'क्रम (बाएँ से): B, A, C, D, E। D के ठीक दाएँ E है, यानी D, E के ठीक बाएँ।'],
+['R','शब्दकोश क्रम','शब्दकोश क्रम में तीसरा शब्द कौन-सा होगा?\nBread, Brave, Bridge, Break',['Bread','Brave','Break','Bridge'],2,'क्रम: Brave, Bread, Break, Bridge। तीसरा Break।'],
+['R','वर्णमाला','अंग्रेज़ी वर्णमाला में बाएँ से 10वें अक्षर के दाएँ से 5वाँ अक्षर कौन-सा है?',['N','O','P','E'],1,'10वाँ अक्षर J है, उसके बाद 5वाँ अक्षर O।'],
+
+['M','प्रतिशत','480 का 25% कितना है?',['100','120','140','160'],1,'480 × 25/100 = 120।'],
+['M','लाभ-हानि','एक वस्तु ₹800 में ख़रीदकर ₹920 में बेची गई। लाभ प्रतिशत कितना है?',['12%','15%','18%','20%'],1,'लाभ = 120। 120/800 × 100 = 15%।'],
+['M','साधारण ब्याज','₹5,000 पर 8% वार्षिक दर से 3 साल का साधारण ब्याज कितना होगा?',['₹1,000','₹1,200','₹1,500','₹2,400'],1,'SI = 5000 × 8 × 3 / 100 = ₹1,200।'],
+['M','चक्रवृद्धि ब्याज','₹10,000 पर 10% वार्षिक दर से 2 साल का चक्रवृद्धि ब्याज कितना होगा?',['₹2,000','₹2,100','₹2,200','₹2,010'],1,'मिश्रधन = 10000 × 1.1 × 1.1 = 12,100। ब्याज = ₹2,100।'],
+['M','अनुपात','64 को 3 : 5 के अनुपात में बाँटें। बड़ा भाग कितना होगा?',['24','36','40','45'],2,'64 × 5/8 = 40।'],
+['M','औसत','12, 15, 18, 21, 24 का औसत क्या है?',['16','17','18','19'],2,'योग 90, संख्याएँ 5, औसत 18।'],
+['M','LCM-HCF','12 और 18 का LCM कितना है?',['6','36','72','216'],1,'12 = 2²×3, 18 = 2×3², LCM = 2²×3² = 36।'],
+['M','LCM-HCF','36 और 84 का HCF कितना है?',['6','12','18','24'],1,'36 = 2²×3², 84 = 2²×3×7, HCF = 2²×3 = 12।'],
+['M','समय और कार्य','A एक काम 12 दिन में और B 24 दिन में करता है। दोनों साथ में कितने दिन में करेंगे?',['6','8','10','18'],1,'1/12 + 1/24 = 3/24 = 1/8, यानी 8 दिन।'],
+['M','चाल-दूरी','72 km/h कितने m/s के बराबर है?',['15','18','20','25'],2,'72 × 5/18 = 20 m/s।'],
+['M','चाल-दूरी','150 m लंबी ट्रेन 54 km/h की चाल से एक खंभे को कितने सेकंड में पार करेगी?',['8','10','12','15'],1,'54 km/h = 15 m/s। 150/15 = 10 सेकंड।'],
+['M','क्षेत्रमिति','12 cm लंबे और 8 cm चौड़े आयत का क्षेत्रफल कितना है?',['40 cm²','80 cm²','96 cm²','104 cm²'],2,'12 × 8 = 96 cm²।'],
+['M','क्षेत्रमिति','7 cm त्रिज्या वाले वृत्त का क्षेत्रफल कितना है? (π = 22/7)',['44 cm²','144 cm²','154 cm²','308 cm²'],2,'22/7 × 7 × 7 = 154 cm²।'],
+['M','क्षेत्रमिति','5 cm भुजा वाले घन का आयतन कितना है?',['25 cm³','75 cm³','125 cm³','150 cm³'],2,'5 × 5 × 5 = 125 cm³।'],
+['M','क्षेत्रमिति','त्रिज्या 7 cm और ऊँचाई 10 cm वाले बेलन का आयतन कितना है? (π = 22/7)',['440 cm³','770 cm³','1,540 cm³','3,080 cm³'],2,'πr²h = 22/7 × 49 × 10 = 1,540 cm³।'],
+['M','सरलीकरण','18 + 6 ÷ 3 × 2 − 4 = ?',['12','14','18','20'],2,'BODMAS: 6 ÷ 3 = 2, 2 × 2 = 4, फिर 18 + 4 − 4 = 18।'],
+['M','वर्गमूल','√1764 = ?',['38','42','44','46'],1,'42 × 42 = 1764।'],
+['M','संख्या पद्धति','3576 को 9 से भाग देने पर शेषफल क्या होगा?',['0','3','6','7'],1,'अंकों का योग 3+5+7+6 = 21, 21 को 9 से भाग देने पर शेष 3।'],
+['M','संख्या पद्धति','7⁴ का इकाई अंक क्या है?',['1','3','7','9'],0,'7⁴ = 2401, इकाई अंक 1।'],
+['M','बीजगणित','अगर 2x + 5 = 17, तो x = ?',['5','6','7','11'],1,'2x = 12, x = 6।'],
+['M','बीजगणित','अगर a + b = 7 और ab = 10, तो a² + b² = ?',['29','39','49','59'],0,'a² + b² = (a+b)² − 2ab = 49 − 20 = 29।'],
+['M','ज्यामिति','एक त्रिभुज के दो कोण 50° और 60° हैं। तीसरा कोण कितना है?',['60°','70°','80°','90°'],1,'180° − 50° − 60° = 70°।'],
+['M','त्रिकोणमिति','sin 30° + cos 60° = ?',['½','1','√3','2'],1,'sin 30° = ½ और cos 60° = ½, योग 1।'],
+['M','छूट','₹1,200 अंकित मूल्य पर 15% छूट के बाद विक्रय मूल्य कितना होगा?',['₹1,000','₹1,020','₹1,050','₹1,080'],1,'छूट = 180, विक्रय मूल्य = 1200 − 180 = ₹1,020।'],
+['M','पाइप और टंकी','पाइप A टंकी को 10 घंटे में भरता है और पाइप B 15 घंटे में ख़ाली करता है। दोनों साथ खोलें तो टंकी कितने घंटे में भरेगी?',['6','25','30','12'],2,'1/10 − 1/15 = 1/30, यानी 30 घंटे।'],
+
+['S','भौतिकी','बल का SI मात्रक क्या है?',['जूल','न्यूटन','वाट','पास्कल'],1,'बल का SI मात्रक न्यूटन (N) है।'],
+['S','भौतिकी','जड़त्व का नियम किस नाम से जाना जाता है?',['न्यूटन का पहला नियम','न्यूटन का दूसरा नियम','न्यूटन का तीसरा नियम','गुरुत्व का नियम'],0,'पहला नियम: कोई वस्तु बिना बाहरी बल के अपनी अवस्था नहीं बदलती, यही जड़त्व है।'],
+['S','भौतिकी','पृथ्वी की सतह पर गुरुत्वीय त्वरण (g) लगभग कितना है?',['8.9 m/s²','9.8 m/s²','10.8 m/s²','6.7 m/s²'],1,'g का मान लगभग 9.8 m/s² है।'],
+['S','भौतिकी','ध्वनि किसमें नहीं चल सकती?',['पानी','लोहा','हवा','निर्वात'],3,'ध्वनि को चलने के लिए माध्यम चाहिए, निर्वात में कोई माध्यम नहीं होता।'],
+['S','भौतिकी','गाड़ियों में पीछे देखने के लिए कौन-सा दर्पण लगाया जाता है?',['अवतल','उत्तल','समतल','बेलनाकार'],1,'उत्तल दर्पण बड़ा क्षेत्र छोटा और सीधा दिखाता है।'],
+['S','भौतिकी','12 V की बैटरी से 4 Ω का प्रतिरोध जुड़ा है। कितनी धारा बहेगी?',['3 A','4 A','8 A','48 A'],0,'ओम का नियम: I = V/R = 12/4 = 3 A।'],
+['S','भौतिकी','विद्युत शक्ति का SI मात्रक क्या है?',['वोल्ट','ऐम्पियर','वाट','ओम'],2,'शक्ति का मात्रक वाट (W) है।'],
+['S','भौतिकी','निकट दृष्टि दोष (मायोपिया) किस लेंस से ठीक होता है?',['उत्तल लेंस','अवतल लेंस','बाइफ़ोकल लेंस','बेलनाकार लेंस'],1,'मायोपिया में दूर की चीज़ें धुँधली दिखती हैं, अवतल लेंस इसे ठीक करता है।'],
+['S','भौतिकी','1 kWh कितने जूल के बराबर है?',['3.6 × 10³ J','3.6 × 10⁵ J','3.6 × 10⁶ J','36 × 10⁶ J'],2,'1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J।'],
+['S','रसायन','शुद्ध पानी का pH कितना होता है?',['0','5','7','14'],2,'शुद्ध पानी उदासीन है, उसका pH 7 है।'],
+['S','रसायन','खाने का सोडा (बेकिंग सोडा) रासायनिक रूप से क्या है?',['सोडियम क्लोराइड','सोडियम बाइकार्बोनेट','सोडियम कार्बोनेट','कैल्शियम कार्बोनेट'],1,'बेकिंग सोडा = सोडियम बाइकार्बोनेट (NaHCO₃)।'],
+['S','रसायन','लोहे पर जंग लगना किस प्रकार की अभिक्रिया है?',['अपचयन','ऑक्सीकरण','उदासीनीकरण','विस्थापन'],1,'लोहा ऑक्सीजन और नमी से मिलकर आयरन ऑक्साइड बनाता है, यह ऑक्सीकरण है।'],
+['S','रसायन','इनमें से सबसे अधिक क्रियाशील धातु कौन-सी है?',['सोना','लोहा','पोटैशियम','ताँबा'],2,'सक्रियता श्रेणी में पोटैशियम सबसे ऊपर है।'],
+['S','रसायन','इलेक्ट्रॉन की खोज किसने की?',['रदरफ़ोर्ड','जे.जे. थॉमसन','चैडविक','नील्स बोर'],1,'जे.जे. थॉमसन ने 1897 में इलेक्ट्रॉन खोजा।'],
+['S','रसायन','आधुनिक आवर्त सारणी किस आधार पर बनी है?',['परमाणु द्रव्यमान','परमाणु क्रमांक','संयोजकता','घनत्व'],1,'आधुनिक आवर्त नियम परमाणु क्रमांक पर आधारित है।'],
+['S','रसायन','कार्बन की संयोजकता कितनी है?',['1','2','3','4'],3,'कार्बन के बाहरी कोश में 4 इलेक्ट्रॉन होते हैं, संयोजकता 4।'],
+['S','रसायन','सिरके में कौन-सा अम्ल होता है?',['साइट्रिक अम्ल','एसीटिक अम्ल','लैक्टिक अम्ल','टार्टरिक अम्ल'],1,'सिरका एसीटिक अम्ल (एथेनोइक अम्ल) का पतला घोल है।'],
+['S','जीव विज्ञान','कोशिका का "पावर हाउस" किसे कहते हैं?',['केंद्रक','राइबोसोम','माइटोकॉन्ड्रिया','लाइसोसोम'],2,'माइटोकॉन्ड्रिया में ऊर्जा (ATP) बनती है।'],
+['S','जीव विज्ञान','प्रकाश संश्लेषण में कौन-सी गैस निकलती है?',['कार्बन डाइऑक्साइड','ऑक्सीजन','नाइट्रोजन','हाइड्रोजन'],1,'पौधे CO₂ लेते हैं और ऑक्सीजन छोड़ते हैं।'],
+['S','जीव विज्ञान','विटामिन C की कमी से कौन-सा रोग होता है?',['रिकेट्स','स्कर्वी','बेरी-बेरी','रतौंधी'],1,'विटामिन C की कमी से स्कर्वी (मसूड़ों से ख़ून) होता है।'],
+['S','जीव विज्ञान','मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?',['अग्न्याशय','थायरॉइड','यकृत (लिवर)','पिट्यूटरी'],2,'यकृत (लिवर) सबसे बड़ी ग्रंथि है।'],
+['S','जीव विज्ञान','रक्त में ऑक्सीजन कौन ले जाता है?',['प्लाज़्मा','हीमोग्लोबिन','प्लेटलेट्स','श्वेत रक्त कोशिकाएँ'],1,'लाल रक्त कोशिकाओं का हीमोग्लोबिन ऑक्सीजन ले जाता है।'],
+['S','जीव विज्ञान','इंसुलिन हार्मोन किस अंग से निकलता है?',['यकृत','अग्न्याशय','गुर्दा','आमाशय'],1,'अग्न्याशय (pancreas) इंसुलिन बनाता है, जो ख़ून में शुगर नियंत्रित करता है।'],
+['S','जीव विज्ञान','मेंडल ने आनुवंशिकता के प्रयोग किस पौधे पर किए?',['गेहूँ','मटर','चना','सरसों'],1,'मेंडल ने मटर के पौधे पर प्रयोग किए।'],
+['S','जीव विज्ञान','ओज़ोन परत हमें किससे बचाती है?',['अवरक्त किरणें','पराबैंगनी किरणें','X-किरणें','रेडियो तरंगें'],1,'ओज़ोन परत सूर्य की हानिकारक पराबैंगनी (UV) किरणें रोकती है।'],
+
+['G','राजव्यवस्था','संविधान की प्रारूप समिति के अध्यक्ष कौन थे?',['जवाहरलाल नेहरू','डॉ. राजेंद्र प्रसाद','डॉ. भीमराव अंबेडकर','सरदार पटेल'],2,'डॉ. भीमराव अंबेडकर प्रारूप समिति के अध्यक्ष थे।'],
+['G','राजव्यवस्था','मौलिक अधिकार संविधान के किस भाग में हैं?',['भाग II','भाग III','भाग IV','भाग V'],1,'मौलिक अधिकार भाग III (अनुच्छेद 12–35) में हैं।'],
+['G','राजव्यवस्था','भारत के राष्ट्रपति का कार्यकाल कितने वर्ष का होता है?',['4','5','6','7'],1,'राष्ट्रपति का कार्यकाल 5 वर्ष है।'],
+['G','राजव्यवस्था','राज्यसभा के सदस्य कितने वर्ष के लिए चुने जाते हैं?',['4','5','6','7'],2,'राज्यसभा सदस्य 6 वर्ष के लिए चुने जाते हैं, हर 2 साल में एक-तिहाई सदस्य बदलते हैं।'],
+['G','इतिहास','1857 की क्रांति 10 मई 1857 को कहाँ से शुरू हुई?',['दिल्ली','कानपुर','मेरठ','झाँसी'],2,'10 मई 1857 को मेरठ के सिपाहियों ने विद्रोह किया।'],
+['G','इतिहास','गांधीजी का दांडी मार्च किस वर्ष हुआ?',['1920','1930','1942','1919'],1,'नमक सत्याग्रह / दांडी मार्च 1930 में हुआ।'],
+['G','इतिहास','सिंधु घाटी सभ्यता का स्थल धोलावीरा किस राज्य में है?',['राजस्थान','पंजाब','गुजरात','हरियाणा'],2,'धोलावीरा गुजरात के कच्छ में है।'],
+['G','इतिहास','सम्राट अशोक किस वंश के थे?',['गुप्त','मौर्य','कुषाण','शुंग'],1,'अशोक मौर्य वंश के तीसरे शासक थे।'],
+['G','भूगोल','भारत की सबसे लंबी नदी कौन-सी है?',['यमुना','गोदावरी','गंगा','ब्रह्मपुत्र'],2,'गंगा भारत की सबसे लंबी नदी है।'],
+['G','भूगोल','भारत का सबसे दक्षिणी बिंदु कौन-सा है?',['कन्याकुमारी','इंदिरा पॉइंट','रामेश्वरम','पोर्ट ब्लेयर'],1,'इंदिरा पॉइंट (निकोबार) भारत का सबसे दक्षिणी बिंदु है।'],
+['G','भूगोल','कर्क रेखा भारत के कितने राज्यों से गुज़रती है?',['6','7','8','9'],2,'8 राज्य: गुजरात, राजस्थान, MP, छत्तीसगढ़, झारखंड, पश्चिम बंगाल, त्रिपुरा, मिज़ोरम।'],
+['G','अर्थव्यवस्था','भारतीय रिज़र्व बैंक (RBI) की स्थापना किस वर्ष हुई?',['1935','1947','1949','1969'],0,'RBI की स्थापना 1 अप्रैल 1935 को हुई।'],
+['G','अर्थव्यवस्था','भारत में GST कब लागू हुआ?',['1 अप्रैल 2016','1 जुलाई 2017','1 जनवरी 2018','15 अगस्त 2017'],1,'GST 1 जुलाई 2017 से लागू हुआ।'],
+['G','रेलवे GK','भारत की पहली यात्री ट्रेन 1853 में किन स्टेशनों के बीच चली?',['हावड़ा–हुगली','बोरी बंदर (मुंबई)–ठाणे','मद्रास–अरकोणम','दिल्ली–आगरा'],1,'16 अप्रैल 1853 को बोरी बंदर से ठाणे तक पहली यात्री ट्रेन चली।'],
+['G','रेलवे GK','पहली वंदे भारत ट्रेन किस कारखाने ने बनाई?',['RCF कपूरथला','ICF चेन्नई','CLW चित्तरंजन','MCF रायबरेली'],1,'पहली वंदे भारत (ट्रेन 18) इंटीग्रल कोच फ़ैक्टरी, चेन्नई ने बनाई।'],
+['G','विज्ञान-तकनीक','ISRO का मुख्यालय कहाँ है?',['श्रीहरिकोटा','तिरुवनंतपुरम','बेंगलुरु','अहमदाबाद'],2,'ISRO का मुख्यालय बेंगलुरु में है।'],
+['G','विज्ञान-तकनीक','चंद्रयान-3 चाँद के किस हिस्से के पास उतरा?',['उत्तरी ध्रुव','दक्षिणी ध्रुव','भूमध्य रेखा','पीछे की ओर'],1,'23 अगस्त 2023 को चंद्रयान-3 दक्षिणी ध्रुव के पास उतरा।'],
+['G','कला-संस्कृति','"गीतांजलि" किसने लिखी?',['प्रेमचंद','रवींद्रनाथ टैगोर','बंकिमचंद्र','सरोजिनी नायडू'],1,'रवींद्रनाथ टैगोर को गीतांजलि के लिए 1913 में नोबेल मिला।'],
+['G','कला-संस्कृति','कथकली नृत्य किस राज्य का है?',['तमिलनाडु','कर्नाटक','केरल','ओडिशा'],2,'कथकली केरल का शास्त्रीय नृत्य है।'],
+['G','खेल','ओलंपिक में भारत का पहला व्यक्तिगत स्वर्ण पदक किसने जीता?',['नीरज चोपड़ा','अभिनव बिंद्रा','सुशील कुमार','मिल्खा सिंह'],1,'अभिनव बिंद्रा ने 2008 बीजिंग ओलंपिक में शूटिंग में स्वर्ण जीता।']
+];
+const DUR=90*60*1000;
+const TESTS=[["01","e","सभी विषय, मिश्रित"],["02","e","आधुनिक इतिहास"],["03","e","प्राचीन इतिहास"],["04","e","भारत का भूगोल"],["05","e","राजव्यवस्था"],["06","m","अर्थव्यवस्था"],["07","m","कला और संस्कृति"],["08","m","रेलवे GK + विज्ञान-तकनीक"],["09","m","विश्व भूगोल"],["10","m","मध्यकालीन इतिहास"],["11","m","खेल"],["12","m","संविधान और संसद"],["13","m","पर्यावरण"],["14","h","स्वतंत्रता संग्राम"],["15","h","नदियाँ, खनिज, जलवायु"],["16","h","योजनाएँ और कर"],["17","h","पुस्तकें, प्रथम, पुरस्कार"],["18","h","अंतरिक्ष और रक्षा"],["19","h","फ़ाइनल रिवीज़न"],["20","e","पूरा सिलेबस, नए सवाल"],["21","e","पूरा सिलेबस, नए सवाल"],["22","e","पूरा सिलेबस, नए सवाल"],["23","e","पूरा सिलेबस, नए सवाल"],["24","e","पूरा सिलेबस, नए सवाल"],["25","e","पूरा सिलेबस, नए सवाल"],["26","e","पूरा सिलेबस, नए सवाल"],["27","e","पूरा सिलेबस, नए सवाल"],["28","e","पूरा सिलेबस, नए सवाल"],["29","e","पूरा सिलेबस, नए सवाल"],["30","e","पूरा सिलेबस, नए सवाल"],["31","e","पूरा सिलेबस, नए सवाल"],["32","e","पूरा सिलेबस, नए सवाल"],["33","e","पूरा सिलेबस, नए सवाल"],["34","e","पूरा सिलेबस, नए सवाल"],["35","e","पूरा सिलेबस, नए सवाल"],["36","e","पूरा सिलेबस, नए सवाल"],["37","e","पूरा सिलेबस, नए सवाल"],["38","e","पूरा सिलेबस, नए सवाल"],["39","e","पूरा सिलेबस, नए सवाल"],["40","e","पूरा सिलेबस, नए सवाल"],["41","e","पूरा सिलेबस, नए सवाल"],["42","e","पूरा सिलेबस, नए सवाल"],["43","e","पूरा सिलेबस, नए सवाल"],["44","e","पूरा सिलेबस, नए सवाल"],["45","e","पूरा सिलेबस, नए सवाल"],["46","e","पूरा सिलेबस, नए सवाल"],["47","m","पूरा सिलेबस, नए सवाल"],["48","m","पूरा सिलेबस, नए सवाल"],["49","m","पूरा सिलेबस, नए सवाल"],["50","m","पूरा सिलेबस, नए सवाल"],["51","m","पूरा सिलेबस, नए सवाल"],["52","m","पूरा सिलेबस, नए सवाल"],["53","m","पूरा सिलेबस, नए सवाल"],["54","m","पूरा सिलेबस, नए सवाल"],["55","m","पूरा सिलेबस, नए सवाल"],["56","m","पूरा सिलेबस, नए सवाल"],["57","m","पूरा सिलेबस, नए सवाल"],["58","m","पूरा सिलेबस, नए सवाल"],["59","m","पूरा सिलेबस, नए सवाल"],["60","m","पूरा सिलेबस, नए सवाल"],["61","m","पूरा सिलेबस, नए सवाल"],["62","m","पूरा सिलेबस, नए सवाल"],["63","m","पूरा सिलेबस, नए सवाल"],["64","m","पूरा सिलेबस, नए सवाल"],["65","m","पूरा सिलेबस, नए सवाल"],["66","m","पूरा सिलेबस, नए सवाल"],["67","m","पूरा सिलेबस, नए सवाल"],["68","m","पूरा सिलेबस, नए सवाल"],["69","m","पूरा सिलेबस, नए सवाल"],["70","m","पूरा सिलेबस, नए सवाल"],["71","m","पूरा सिलेबस, नए सवाल"],["72","m","पूरा सिलेबस, नए सवाल"],["73","m","पूरा सिलेबस, नए सवाल"],["74","h","पूरा सिलेबस, नए सवाल"],["75","h","पूरा सिलेबस, नए सवाल"],["76","h","पूरा सिलेबस, नए सवाल"],["77","h","पूरा सिलेबस, नए सवाल"],["78","h","पूरा सिलेबस, नए सवाल"],["79","h","पूरा सिलेबस, नए सवाल"],["80","h","पूरा सिलेबस, नए सवाल"],["81","h","पूरा सिलेबस, नए सवाल"],["82","h","पूरा सिलेबस, नए सवाल"],["83","h","पूरा सिलेबस, नए सवाल"],["84","h","पूरा सिलेबस, नए सवाल"],["85","h","पूरा सिलेबस, नए सवाल"],["86","h","पूरा सिलेबस, नए सवाल"],["87","h","पूरा सिलेबस, नए सवाल"],["88","h","पूरा सिलेबस, नए सवाल"],["89","h","पूरा सिलेबस, नए सवाल"],["90","h","पूरा सिलेबस, नए सवाल"],["91","h","पूरा सिलेबस, नए सवाल"],["92","h","पूरा सिलेबस, नए सवाल"],["93","h","पूरा सिलेबस, नए सवाल"],["94","h","पूरा सिलेबस, नए सवाल"],["95","h","पूरा सिलेबस, नए सवाल"],["96","h","पूरा सिलेबस, नए सवाल"],["97","h","पूरा सिलेबस, नए सवाल"],["98","h","पूरा सिलेबस, नए सवाल"],["99","h","पूरा सिलेबस, नए सवाल"],["100","h","ग्रैंड फ़ाइनल"]];
+const LV={e:'आसान',m:'मध्यम',h:'कठिन'};
+let Q=BUILTIN,N=Q.length,TID='01',lvf='all';
+const KEY=t=>'rrbgd-mock-'+(t||TID);
+const $=i=>document.getElementById(i);
+const fresh=()=>({key:null,ans:Array(N).fill(null),mark:Array(N).fill(false),seen:Array(N).fill(false),cur:0,end:null,done:false});
+let st=fresh(),tick=null,filter='all';
+const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(st))}catch(e){}cards()};
+const load=t=>{try{const s=JSON.parse(localStorage.getItem(KEY(t)));if(s&&s.ans&&s.ans.length)return s}catch(e){}return null};
+window.claude?.hot?.snapshot?.(()=>({tid:TID,st}));
+
+const view=v=>{['start','exam','res'].forEach(x=>$(x).classList.toggle('hide',x!==v));window.scrollTo(0,0)};
+const secOf=i=>Q[i][0];
+const firstOf=s=>Q.findIndex(q=>q[0]===s);
+
+const buildTabs=()=>{$('tabs').innerHTML=Object.keys(SEC).map(s=>`<button data-s="${s}">${SEC[s]} (${Q.filter(q=>q[0]===s).length})</button>`).join('');$('ttl').textContent='मॉक टेस्ट '+(+TID)};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goQ(firstOf(b.dataset.s))});
+
+const stat=i=>st.ans[i]!==null&&st.mark[i]?'am':st.mark[i]?'m':st.ans[i]!==null?'a':st.seen[i]?'n':'';
+const draw=()=>{
+const i=st.cur,q=Q[i],s=q[0];
+st.seen[i]=true;
+$('qn').textContent=`सवाल ${i+1} / ${N}`;
+$('qtp').textContent=`${SEC[s]} · ${q[1]}`;
+$('qt').textContent=q[2];
+$('opts').innerHTML=q[3].map((o,k)=>`<button class="opt${st.ans[i]===k?' sel':''}" data-k="${k}"><i>${'ABCD'[k]}</i><span></span></button>`).join('');
+[...$('opts').querySelectorAll('span')].forEach((sp,k)=>sp.textContent=q[3][k]);
+$('mark').textContent=st.mark[i]?'मार्क हटाएँ':'रिव्यू के लिए मार्क';
+$('prev').disabled=i===0;
+$('next').textContent=i===N-1?'सेव करें':'सेव करें और आगे →';
+[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+$('palh').textContent=`${SEC[s]}: सवाल ${firstOf(s)+1}–${firstOf(s)+Q.filter(x=>x[0]===s).length}`;
+const idx=Q.map((x,j)=>j).filter(j=>Q[j][0]===s);
+$('grid').innerHTML=idx.map(j=>`<button class="${stat(j)}${j===i?' c':''}" data-j="${j}" aria-label="सवाल ${j+1}">${j+1}</button>`).join('');
+const a=st.ans.filter(x=>x!==null).length,m=st.mark.filter(Boolean).length,sn=st.seen.filter(Boolean).length;
+$('cnt').innerHTML=`<div><b>${a}</b>जवाब</div><div><b>${sn-a}</b>बाक़ी</div><div><b>${m}</b>रिव्यू</div><div><b>${N-sn}</b>अनदेखे</div>`;
+save();
+};
+const goQ=i=>{st.cur=Math.max(0,Math.min(N-1,i));draw();if(innerWidth<900)$('qt').scrollIntoView({block:'center'})};
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;st.ans[st.cur]=+b.dataset.k;draw()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goQ(+b.dataset.j)});
+$('prev').addEventListener('click',()=>goQ(st.cur-1));
+$('next').addEventListener('click',()=>{if(st.cur<N-1)goQ(st.cur+1);else draw()});
+$('clr').addEventListener('click',()=>{st.ans[st.cur]=null;draw()});
+$('mark').addEventListener('click',()=>{st.mark[st.cur]=!st.mark[st.cur];if(st.mark[st.cur]&&st.cur<N-1)goQ(st.cur+1);else draw()});
+addEventListener('keydown',e=>{if($('exam').classList.contains('hide')||!$('modal').classList.contains('hide'))return;
+const k=e.key.toUpperCase();if('ABCD'.includes(k)&&k.length===1){st.ans[st.cur]='ABCD'.indexOf(k);draw()}
+else if(e.key==='ArrowRight')goQ(st.cur+1);else if(e.key==='ArrowLeft')goQ(st.cur-1)});
+
+const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const run=()=>{clearInterval(tick);const f=()=>{const left=st.end-Date.now();$('timer').textContent=fmt(left);$('timer').classList.toggle('low',left<5*60*1000);if(left<=0)finish()};f();tick=setInterval(f,1000)};
+
+const begin=()=>{st=fresh();st.key=Q.map(x=>x[4]);st.end=Date.now()+DUR;filter='all';view('exam');draw();run()};
+const getTest=async t=>{if(t==='01')return BUILTIN;const r=await fetch('tests/mock'+t+'.json');if(!r.ok)throw 0;const d=await r.json();return d.q};
+const cards=()=>{const el=$('cards');if(!el)return;el.innerHTML=TESTS.filter(x=>lvf==='all'||x[1]===lvf).map(([t,l,f])=>{const s=load(t);let stx='<span class="st nw">नया टेस्ट →</span>';
+if(s&&s.done){let c=0,w=0;s.ans.forEach((a,i)=>{if(a!==null&&s.key)(a===s.key[i]?c++:w++)});stx=s.key?`<span class="st dn">स्कोर ${r2(c-w/3)} / 100 · देखें</span>`:'<span class="st dn">पूरा · रिज़ल्ट देखें</span>'}
+else if(s&&s.end&&s.end>Date.now())stx='<span class="st ip">जारी है · आगे बढ़ें</span>';
+return `<button class="card" data-t="${t}"><span class="lvl ${l}">${LV[l]}</span><span class="num">${+t}</span><span class="ttl">मॉक टेस्ट ${+t}</span><span class="fc">GK फ़ोकस: ${f}</span>${stx}</button>`}).join('')};
+$('lv').innerHTML=[['all','सभी 100'],['e','आसान'],['m','मध्यम'],['h','कठिन']].map(x=>`<button data-l="${x[0]}" class="${x[0]==='all'?'on':''}">${x[1]}</button>`).join('');
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvf=b.dataset.l;[...$('lv').children].forEach(x=>x.classList.toggle('on',x===b));cards()});
+const open=async(t,auto)=>{let q;try{q=await getTest(t)}catch(e){ask('यह टेस्ट अभी तैयार हो रहा है','कुछ देर बाद फिर कोशिश करें।',()=>{},'ठीक है');return}
+Q=q;N=Q.length;TID=t;buildTabs();const s=load(t);
+if(s&&s.ans.length===N){st=s;if(!st.key)st.key=Q.map(x=>x[4]);
+if(st.done){result();return}
+if(st.end>Date.now()){if(auto){view('exam');draw();run()}else ask('मॉक टेस्ट '+(+t)+' जारी है','आपका टेस्ट वहीं से शुरू होगा जहाँ छोड़ा था। टाइमर चल रहा है।',()=>{view('exam');draw();run()},'आगे बढ़ें');return}
+st.done=true;save();result();return}
+ask('मॉक टेस्ट '+(+t)+' · '+LV[TESTS.find(x=>x[0]===t)[1]],'100 सवाल, 90 मिनट। सही +1, ग़लत −1/3। "शुरू करें" दबाते ही टाइमर चालू हो जाएगा।',begin,'शुरू करें')};
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.t)});
+$('home').addEventListener('click',()=>{view('start');cards();$('pick').scrollIntoView()});
+
+const ask=(h,p,yes,lbl)=>{$('myes').textContent=lbl||'हाँ, जमा करें';$('mh').textContent=h;$('mp').textContent=p;$('modal').classList.remove('hide');$('myes').onclick=()=>{$('modal').classList.add('hide');yes()};$('myes').focus()};
+$('mno').addEventListener('click',()=>$('modal').classList.add('hide'));
+$('sub').addEventListener('click',()=>{const a=st.ans.filter(x=>x!==null).length,m=st.mark.filter(Boolean).length;
+ask('टेस्ट जमा करें?',`आपने ${N} में से ${a} सवालों के जवाब दिए हैं${m?`, ${m} सवाल रिव्यू में हैं`:''}। जमा करने के बाद बदल नहीं सकेंगे।`,finish)});
+
+const finish=()=>{clearInterval(tick);st.done=true;save();result()};
+const r2=x=>Math.round(x*100)/100;
+const result=()=>{
+view('res');
+let c=0,w=0;const bySec={},byTop={};
+Q.forEach((q,i)=>{const a=st.ans[i],ok=a===q[4];
+const s=bySec[q[0]]??={c:0,w:0,t:0};s.t++;const t=byTop[q[1]]??={c:0,w:0,t:0,s:q[0]};t.t++;
+if(a===null)return;if(ok){c++;s.c++;t.c++}else{w++;s.w++;t.w++}});
+const sc=r2(c-w/3),sk=N-c-w,acc=c+w?Math.round(c/(c+w)*100):0;
+$('rsc').textContent=sc;
+$('rmsg').textContent=sc>=40?'बधाई! आप सामान्य वर्ग की 40% क्वालिफ़ाइंग सीमा से ऊपर हैं।':sc>=30?'आप OBC/SC की 30% सीमा से ऊपर हैं। सामान्य के लिए 40 चाहिए।':'अभी क्वालिफ़ाइंग सीमा से नीचे हैं। नीचे दिए कमज़ोर टॉपिक पर काम करें।';
+$('rkp').innerHTML=[['सही',c],['ग़लत',w],['छोड़े',sk],['सटीकता',acc+'%']].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+$('rsec').innerHTML=Object.keys(SEC).map(s=>{const o=bySec[s];return `<div class="bar"><span>${SEC[s]}</span><div class="tr"><i style="width:${o.c/o.t*100}%;background:var(--ok)"></i><i style="width:${o.w/o.t*100}%;background:var(--bad)"></i></div><em>${r2(o.c-o.w/3)} / ${o.t}</em></div>`}).join('');
+const weak=Object.entries(byTop).map(([k,o])=>({k,...o,p:o.c/o.t})).filter(o=>o.p<1).sort((a,b)=>a.p-b.p||b.t-a.t).slice(0,12);
+$('rweak').innerHTML=weak.length?weak.map(o=>`<div><b>${o.k}</b><span>${SEC[o.s]} · ${o.c} / ${o.t} सही</span></div>`).join(''):'<p>हर टॉपिक में पूरे नंबर। शानदार!</p>';
+$('flt').innerHTML=[['all','सभी'],['w','ग़लत'],['s','छोड़े'],['r','सही']].map(x=>`<button data-f="${x[0]}" class="${filter===x[0]?'on':''}">${x[1]}</button>`).join('');
+list();
+};
+const list=()=>{
+const items=Q.map((q,i)=>{const a=st.ans[i],k=a===null?'s':a===q[4]?'r':'w';return {q,i,a,k}}).filter(o=>filter==='all'||o.k===filter);
+const box=$('rlist');box.innerHTML='';
+if(!items.length){box.innerHTML='<p class="note">इस श्रेणी में कोई सवाल नहीं।</p>';return}
+items.forEach(({q,i,a,k})=>{const d=document.createElement('div');d.className='rv';
+d.innerHTML=`<div class="qh"><span>सवाल ${i+1} · ${SEC[q[0]]} · ${q[1]}</span><span class="tag ${k}">${k==='r'?'सही +1':k==='w'?'ग़लत −1/3':'छोड़ा 0'}</span></div><div class="q"></div><ol></ol><div class="e"></div>`;
+d.querySelector('.q').textContent=q[2];
+const ol=d.querySelector('ol');q[3].forEach((o,j)=>{const li=document.createElement('li');li.textContent='ABCD'[j]+'. '+o+(j===q[4]?'  ✓':'');if(j===q[4])li.className='r';else if(j===a)li.className='w';ol.appendChild(li)});
+d.querySelector('.e').textContent='हल: '+q[5];box.appendChild(d)});
+};
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;[...$('flt').children].forEach(x=>x.classList.toggle('on',x===b));list()});
+$('again').addEventListener('click',()=>ask('नया टेस्ट शुरू करें?','पिछले जवाब मिट जाएँगे और 90 मिनट का नया टाइमर शुरू होगा।',begin));
+
+const boot=d=>{cards();if(d&&d.tid&&d.st&&!d.st.done&&d.st.end>Date.now())open(d.tid,true)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

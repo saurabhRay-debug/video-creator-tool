@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <title>thumbs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>html, body { margin: 0; background: #111; } canvas { display: block; max-width: 100vw; }</style>
+</head>
+<body>
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <script type="module">
+    // Draws the YouTube thumbnails of one series (videos/<series>/thumbs.js) on a 1920x1080
+    // canvas. scripts/thumbs.mjs calls window.drawThumb(i) and saves each one at 1280x720.
+    const series = new URLSearchParams(location.search).get('series');
+    const mod = await import(`./videos/${series}/thumbs.js`);
+    const list = await mod.default({ base: `videos/${series}/` });
+    const c = document.getElementById('c').getContext('2d');
+    await document.fonts.load('800 100px "Noto Sans Devanagari"');
+    await document.fonts.load('800 100px "Baloo 2"');
+    await document.fonts.ready;
+    window.THUMBS = list.map((t) => t.file);
+    window.drawThumb = (i) => {
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1920, 1080);
+      list[i].draw(c);
+      const out = document.createElement('canvas'); out.width = 1280; out.height = 720;
+      out.getContext('2d').drawImage(c.canvas, 0, 0, 1280, 720);
+      return out.toDataURL('image/jpeg', 0.92).split(',')[1];
+    };
+    window.READY = true;
+  </script>
+</body>
+</html>

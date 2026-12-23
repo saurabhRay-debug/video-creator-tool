@@ -1,0 +1,30 @@
+{
+  "sambhaji": {
+    "app": "/Users/a1989/video-gen/videos/shorts-ig1/001-sambhaji-ke-baad/out/app.mp4",
+    "cta": "/Users/a1989/video-gen/videos/shorts-ig1/001-sambhaji-ke-baad/out/channel.mp4",
+    "cover": {"l1": "संभाजी के बाद", "l2": "मराठे ख़त्म?", "tag": "मराठा इतिहास"},
+    "ig": "Lost Itihaas",
+    "ig_caption": "संभाजी की मौत के बाद औरंगज़ेब को लगा मराठे ख़त्म… पर असली जंग तो अब शुरू हुई ⚔️\nExam point: राजाराम + ताराबाई, मुग़ल-मराठा युद्ध 1681–1707\n\n#इतिहास #maratha #history #upsc #ssc"
+  },
+  "pm": {
+    "app": "/Users/a1989/video-gen/videos/shorts-ig2/001-pm-laut-ke-nahi-aaye/out/app.mp4",
+    "cta": "/Users/a1989/video-gen/videos/shorts-ig2/001-pm-laut-ke-nahi-aaye/out/channel.mp4",
+    "cover": {"l1": "जो PM", "l2": "लौटकर नहीं आए", "tag": "ताशकंद 1966"},
+    "ig": "Mini Study",
+    "ig_caption": "भारत के एक प्रधानमंत्री विदेश गए… और ज़िंदा वापस नहीं लौटे 🇮🇳\nExam point: ताशकंद समझौता, 10 जनवरी 1966\n\n#इतिहास #lalbahadurshastri #upsc #ssc #gk",
+    "yt_title": "जो PM लौटकर नहीं आए | ताशकंद 1966 का रहस्य #shorts",
+    "yt_desc": "भारत के एक प्रधानमंत्री विदेश गए, और ज़िंदा वापस नहीं लौटे।\n\nExam points:\n• लाल बहादुर शास्त्री का निधन ताशकंद में, 11 जनवरी 1966\n• ताशकंद समझौता, 1966 (भारत-पाकिस्तान)\n\nUPSC, SSC, Railway और State PCS के लिए इतिहास, 60 सेकंड में।\n\n#history #upsc #ssc #gk #shorts"
+  },
+  "ashoka": {
+    "app": "/Users/a1989/video-gen/videos/shorts-ig1/003-ashoka-ki-kahani/out/app.mp4",
+    "cover": {"l1": "एक जंग ने", "l2": "सम्राट बदल दिया", "tag": "सम्राट अशोक"},
+    "ig": "Lost Itihaas",
+    "ig_caption": "कलिंग की एक जंग ने भारत के सबसे ताक़तवर सम्राट को पूरी तरह बदल दिया 🦁\nExam point: कलिंग युद्ध (लगभग 261 ई.पू.), धम्म और शिलालेख\n\n#इतिहास #ashoka #history #upsc #ssc"
+  },
+  "jinnah": {
+    "app": "/Users/a1989/video-gen/videos/shorts-ig1/002-jinnah-india-naam/out/app.mp4",
+    "cover": {"l1": "'इंडिया' नाम से", "l2": "जिन्ना को दिक़्क़त?", "tag": "1947 का सच"},
+    "ig": "Mini Study",
+    "ig_caption": "जिन्ना चाहते थे कि आज़ाद भारत का नाम 'इंडिया' न रहे… क्यों? 🤔\nExam point: अनुच्छेद 1 — \"India, that is Bharat\"\n\n#इतिहास #constitution #polity #upsc #ssc"
+  }
+}

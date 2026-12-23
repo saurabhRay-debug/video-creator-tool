@@ -1,0 +1,11 @@
+Create an image (landscape 16:9, 1536x1024). NO text, no letters, no numbers, no watermark anywhere in the image.
+
+YouTube thumbnail background for a Hindi history documentary: "How did people sleep without a quilt in the winter of 1920?"
+
+Hyper-realistic, cinematic, high detail, strong contrast, warm vs cold colour contrast, eye-catching even at very small size.
+
+Scene: inside a poor mud hut in a North Indian village, a freezing winter night in 1920. On the mud floor lies a THICK bed of golden rice straw (paddy straw), clearly visible and glowing in orange firelight. On it an Indian village family of 5 sleeps tightly huddled together: an old grandmother, a man with a white turban, his wife in a saree, and two small children in the middle, all covered only with ONE thin patchwork cloth made of old stitched saris (colourful godri/kantha). The old grandfather in front is awake, shivering, wrapped in a rough wool blanket, eyes wide, breath visibly steaming. Next to them a small clay angithi (fire pot) with glowing red coals is the only light source.
+
+Right side of the frame: an open wooden door showing the outside — cold blue foggy night, frost on the ground, bare tree — so the image has warm orange inside and icy blue outside.
+
+Keep the upper-left 50% width x 40% height area calm and darker (a plain dark mud wall), with no faces or important details, because big text will be added there later. Faces must be in the lower half and the right half.

@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../../fonts/fonts.css">
+<style>body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// 9:16 Shorts/Reels cover, built on the pattern of the top viral history shorts (2026-12-04 analysis):
+// a dramatic frame from the video itself + ONE full question line in a band at the top,
+// key words in red (yellow band) or yellow (dark band). Text sits in the Instagram 3:4 grid crop (y 240–1680).
+// cfg = {bg, style:'yellow'|'dark', lines:[ "text with *key* words", ... ], y}
+const cfg=JSON.parse(new URLSearchParams(location.search).get('cfg'));
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1080;
+(async()=>{
+  await document.fonts.load('800 100px "Baloo 2"');
+  const img=new Image();img.src=cfg.bg;await img.decode();
+  const s=Math.max(W/img.width,1920/img.height);g.drawImage(img,(W-img.width*s)/2,(1920-img.height*s)/2,img.width*s,img.height*s);
+  const SIZE=cfg.size||74, LH=SIZE*1.32, pad=26, n=cfg.lines.length, y0=cfg.y||330;
+  const bandH=n*LH+pad*2;
+  if(cfg.style==='dark'){g.fillStyle='rgba(20,24,80,.96)';}else{g.fillStyle='#ffd400';}
+  g.fillRect(0,y0,W,bandH);
+  g.textBaseline='middle';g.font=`800 ${SIZE}px "Baloo 2"`;
+  cfg.lines.forEach((ln,i)=>{
+    const parts=ln.split(/(\*[^*]+\*)/).filter(Boolean).map(t=>({t:t.replace(/\*/g,''),k:t.startsWith('*')}));
+    let z=SIZE;const width=()=>parts.reduce((a,p)=>a+g.measureText(p.t).width,0);
+    while(width()>W-70&&z>44){z-=2;g.font=`800 ${z}px "Baloo 2"`;}
+    let x=(W-width())/2;const y=y0+pad+LH*(i+.5);
+    for(const p of parts){
+      if(cfg.style==='dark'){g.fillStyle=p.k?'#ffd23f':'#fff';}else{g.fillStyle=p.k?'#d10000':'#111';}
+      g.fillText(p.t,x,y);x+=g.measureText(p.t).width;
+    }
+    g.font=`800 ${SIZE}px "Baloo 2"`;
+  });
+  window.DONE=true;
+})();
+</script></body></html>

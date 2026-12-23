@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../../fonts/fonts.css">
+<style>body{margin:0;background:#000}</style></head><body><canvas id="c" width="1280" height="720"></canvas>
+<script>
+// Past Unseen Ep 1 thumbnail: ChatGPT background (no text) + Hindi type in code. cfg = {bg, lines:[{t,size,kind:'yellow'|'red'|'black',x,y}], arrow:{x1,y1,x2,y2}}
+const cfg=JSON.parse(new URLSearchParams(location.search).get('cfg'));
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1280,H=720;
+(async()=>{
+  await document.fonts.load('800 100px "Baloo 2"');
+  const img=new Image();img.src=cfg.bg;await img.decode();
+  const s=Math.max(W/img.width,H/img.height);g.filter='contrast(1.12) saturate(1.18)';g.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s);g.filter='none';
+  // dark corner behind the type
+  const tg=g.createRadialGradient(cfg.cx||0,0,40,cfg.cx||0,0,720);tg.addColorStop(0,'rgba(0,0,0,.7)');tg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=tg;g.fillRect(0,0,W,H);
+  g.lineJoin='round';g.textBaseline='alphabetic';
+  for(const L of cfg.lines){
+    g.font=`800 ${L.size}px "Baloo 2"`;const w=g.measureText(L.t).width;g.textAlign='left';
+    if(L.kind==='yellow'){g.lineWidth=L.size*.2;g.strokeStyle='#000';g.strokeText(L.t,L.x,L.y);g.fillStyle='#FFE01A';g.fillText(L.t,L.x,L.y);}
+    else{const pad=L.size*.32,h=L.size*1.08,top=L.y-L.size*.86;g.save();g.translate(L.x+w/2,top+h/2);g.rotate((L.rot||0)*Math.PI/180);
+      g.fillStyle=L.kind==='red'?'#E01010':'#0b0b0b';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=18;g.fillRect(-w/2-pad,-h/2,w+pad*2,h);g.shadowBlur=0;
+      if(L.kind==='black'){g.strokeStyle='#FFE01A';g.lineWidth=5;g.strokeRect(-w/2-pad,-h/2,w+pad*2,h);}
+      g.fillStyle='#fff';g.textAlign='center';g.fillText(L.t,0,L.size*.36);g.restore();}
+  }
+  if(cfg.arrow){const a=cfg.arrow;g.save();g.strokeStyle='#E01010';g.fillStyle='#E01010';g.lineWidth=22;g.lineCap='round';g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=14;
+    g.beginPath();g.moveTo(a.x1,a.y1);g.quadraticCurveTo(a.qx,a.qy,a.x2,a.y2);g.stroke();
+    const ang=Math.atan2(a.y2-a.qy,a.x2-a.qx);g.translate(a.x2,a.y2);g.rotate(ang);g.beginPath();g.moveTo(34,0);g.lineTo(-26,-38);g.lineTo(-26,38);g.closePath();g.fill();g.restore();}
+  window.DONE=true;
+})();
+</script></body></html>

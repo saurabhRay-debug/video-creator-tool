@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>body{margin:0;background:#000}</style></head><body><canvas id="c" width="1280" height="720"></canvas>
+<script>
+// 16:9 long-video thumbnail, built on the pattern of the top Kohinoor videos (Dhruv Rathee 1.43 cr "Curse",
+// BBC "खूनी इतिहास"): glowing diamond as hero + faces + 1–2 huge words, red/black.
+// cfg = {bg, crop:{x,y,w,h} (source px), l1, l2, sub, pos:'bottom'|'top', vignette}
+const cfg=JSON.parse(new URLSearchParams(location.search).get('cfg'));
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1280,H=720;
+(async()=>{
+  await document.fonts.load('800 100px "Baloo 2"');
+  const img=new Image();img.src=cfg.bg;await img.decode();
+  const cr=cfg.crop||{x:0,y:0,w:img.width,h:img.height};
+  g.drawImage(img,cr.x,cr.y,cr.w,cr.h,0,0,W,H);
+  // contrast + vignette
+  const v=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.95);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=v;g.fillRect(0,0,W,H);
+  if(cfg.pos==='tl'){ // top-left block (Dhruv-style): dark corner, white l1, huge red l2 on black, yellow sub strip
+    const tg=g.createRadialGradient(0,0,50,0,0,760);tg.addColorStop(0,'rgba(0,0,0,.85)');tg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=tg;g.fillRect(0,0,W,H);
+    g.textAlign='left';g.textBaseline='alphabetic';g.lineJoin='round';
+    const X=46, MAXW=cfg.maxw||600;
+    const fit=(t,s)=>{g.font=`800 ${s}px "Baloo 2"`;while(g.measureText(t).width>MAXW&&s>40){s-=4;g.font=`800 ${s}px "Baloo 2"`;}return s;};
+    const S1=cfg.s1||96,S2=cfg.s2||200,Y1=cfg.y1||118,Y2=Y1+32;
+    let s=fit(cfg.l1,S1);g.lineWidth=s*.16;g.strokeStyle='#000';g.strokeText(cfg.l1,X,Y1);g.fillStyle='#fff';g.fillText(cfg.l1,X,Y1);
+    s=fit(cfg.l2,S2);const w2=g.measureText(cfg.l2).width;
+    if(cfg.redWord){ // red box only behind the first word, the rest of the line white with a black outline
+      const rw=g.measureText(cfg.redWord).width, rest=cfg.l2.slice(cfg.redWord.length);
+      g.fillStyle='#c00000';g.fillRect(X-16,Y2,rw+32,s*1.02);
+      g.fillStyle='#fff';g.fillText(cfg.redWord,X,Y2+s*.86);
+      g.lineWidth=s*.14;g.strokeStyle='#000';g.strokeText(rest,X+rw+16,Y2+s*.86);g.fillText(rest,X+rw+16,Y2+s*.86);
+    } else {
+    g.fillStyle='#c00000';g.fillRect(X-16,Y2,w2+32,s*1.02);
+    g.fillStyle='#fff';g.fillText(cfg.l2,X,Y2+s*.86);
+    }
+    if(cfg.sub){const ss=fit(cfg.sub,48);const w=g.measureText(cfg.sub).width+36,y=Y2+s*1.02+18;
+      g.fillStyle='#ffd400';g.fillRect(X-16,y,w,ss*1.35);g.fillStyle='#111';g.fillText(cfg.sub,X+2,y+ss*1.05);}
+    window.DONE=true;return;
+  }
+  const top=cfg.pos==='top';
+  const gr=top?g.createLinearGradient(0,0,0,300):g.createLinearGradient(0,H-330,0,H);
+  if(top){gr.addColorStop(0,'rgba(0,0,0,.85)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,W,300);}
+  else{gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.9)');g.fillStyle=gr;g.fillRect(0,H-330,W,330);}
+  g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';
+  const big=(t,size,y,fill,stroke)=>{g.font=`800 ${size}px "Baloo 2"`;let s=size;while(g.measureText(t).width>W-80){s-=4;g.font=`800 ${s}px "Baloo 2"`;}
+    g.lineWidth=s*.16;g.strokeStyle=stroke;g.strokeText(t,W/2,y);g.fillStyle=fill;g.fillText(t,W/2,y);};
+  // layout: l1 white smaller, l2 huge red; sub on a yellow strip
+  if(top){ big(cfg.l1,92,110,'#fff','#000'); big(cfg.l2,150,250,'#ff2a2a','#fff'); }
+  else { big(cfg.l1,92,H-200,'#fff','#000'); big(cfg.l2,160,H-50,'#ff2a2a','#fff'); }
+  if(cfg.sub){g.font='800 44px "Baloo 2"';const w=g.measureText(cfg.sub).width+50,y=top?310:H-300;
+    g.fillStyle='#ffd400';g.save();g.translate(W/2,y);g.rotate(-.02);g.fillRect(-w/2,-38,w,58);g.fillStyle='#111';g.fillText(cfg.sub,0,8);g.restore();}
+  window.DONE=true;
+})();
+</script></body></html>

@@ -1,0 +1,9 @@
+Create an image (landscape 16:9, 1536x1024). NO text, no letters, no labels, no watermark anywhere in the image.
+
+YouTube thumbnail background for a Hindi documentary: "How were the Himalayas formed? When India was an island and crashed into Asia."
+
+Style: hyper-realistic satellite view from space, like a NASA / National Geographic animation still, vivid colours: deep blue ocean, green and brown land, white snow.
+
+Scene: the curved Earth seen from orbit. In the lower middle, the Indian subcontinent as a separate island moving north across a deep blue ocean towards the Asian landmass at the top. Where the island's northern edge is crashing into Asia, the land is crumpling up into a long chain of jagged snow-covered mountains, with glowing orange cracks, dust and fire along the collision line — dramatic and powerful. Motion feel: India pushing upward.
+
+Keep the top 30% of the image darker (space and Earth's dark limb) with no important details, because big text will be added there later. High contrast, very eye-catching even at small size.
